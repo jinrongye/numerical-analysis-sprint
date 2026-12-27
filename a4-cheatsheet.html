@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>考场双面 A4 速查纸 · 数值分析（严格 2 页）</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-bg: #eff6ff;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+      background: #e2e8f0;
+      color: var(--ink);
+      font-size: 8.1pt;
+      line-height: 1.28;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* 屏幕预览工具栏 */
+    .screen-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .screen-bar .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .s-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .s-btn.print {
+      background: #10b981;
+      border-color: #10b981;
+    }
+    .s-btn:hover { opacity: 0.9; }
+
+    .pages-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 10px 36px;
+    }
+
+    /* 单张 A4 纸 */
+    .sheet {
+      width: 210mm;
+      height: 296.5mm;
+      background: #fff;
+      padding: 3.4mm 4.8mm 3mm;
+      box-shadow: 0 6px 26px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 1.65mm;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.6px solid #1e3a8a;
+      padding-bottom: 1.4mm;
+      margin-bottom: 0.2mm;
+    }
+    .sheet-title {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      letter-spacing: 0.02em;
+    }
+    .sheet-sub {
+      font-size: 7.4pt;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 网格容器 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.4mm;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2mm;
+    }
+    .grid-13 {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 2.2mm;
+    }
+    .grid-2 > *, .grid-3 > *, .grid-13 > * {
+      min-width: 0;
+    }
+    .smat .katex { font-size: 0.72em !important; }
+
+    /* 卡片样式 */
+    .card {
+      border: 0.9px solid var(--line);
+      border-top: 2.2px solid var(--accent);
+      border-radius: 2mm;
+      padding: 1.35mm 2.1mm 1.35mm;
+      background: #fff;
+      break-inside: avoid;
+    }
+    .card.red { border-top-color: var(--red); background: #fffdfd; }
+    .card.green { border-top-color: var(--green); background: #fcfffe; }
+    .card.amber { border-top-color: #d97706; background: #fffef9; }
+    .card.purple { border-top-color: var(--purple); background: #fdfcff; }
+
+    .ch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 1.1mm;
+      padding-bottom: 0.6mm;
+      border-bottom: 0.6px dashed var(--line);
+    }
+    .card.red .ch { color: var(--red); }
+    .card.green .ch { color: var(--green); }
+    .card.amber .ch { color: var(--amber); }
+    .card.purple .ch { color: var(--purple); }
+
+    .tag {
+      font-size: 6.4pt;
+      font-weight: 700;
+      padding: 0.3mm 1.3mm;
+      border-radius: 1mm;
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    .card.red .tag { background: var(--red-bg); color: var(--red); }
+    .card.green .tag { background: var(--green-bg); color: var(--green); }
+    .card.amber .tag { background: var(--amber-bg); color: var(--amber); }
+    .card.purple .tag { background: var(--purple-bg); color: var(--purple); }
+
+    .card p { margin: 0.6mm 0; }
+    .card ul, .card ol { margin: 0.5mm 0 0.3mm; padding-left: 3.6mm; }
+    .card li { margin: 0.45mm 0; }
+
+    .warn {
+      background: var(--red-bg);
+      border-left: 2px solid var(--red);
+      padding: 0.7mm 1.4mm;
+      margin: 0.9mm 0 0.4mm;
+      font-size: 7.2pt;
+      color: #7f1d1d;
+    }
+    .tip {
+      background: var(--purple-bg);
+      border-left: 2px solid var(--purple);
+      padding: 0.7mm 1.4mm;
+      margin: 0.9mm 0 0.4mm;
+      font-size: 7.2pt;
+      color: #4c1d95;
+    }
+    .hl {
+      background: #fef08a;
+      padding: 0 0.6mm;
+      border-radius: 0.5mm;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.15pt;
+      margin: 0.7mm 0;
+    }
+    th, td {
+      border: 0.6px solid #cbd5e1;
+      padding: 0.65mm 1.1mm;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .eq {
+      background: #f8fafc;
+      border: 0.6px solid #e2e8f0;
+      border-radius: 1mm;
+      padding: 0.5mm 1.1mm;
+      margin: 0.5mm 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .katex { font-size: 0.97em !important; }
+    .katex-display { margin: 0.45mm 0 !important; }
+
+    .sa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8mm 2.4mm;
+      font-size: 7.15pt;
+    }
+    .sa-item {
+      border-left: 2px solid #d97706;
+      padding: 0.5mm 0 0.5mm 1.6mm;
+      background: #fffbeb66;
+    }
+    .sa-q { font-weight: 800; color: #78350f; }
+
+    .sheet-foot {
+      margin-top: auto;
+      border-top: 0.6px solid var(--line);
+      padding-top: 0.7mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 6.6pt;
+      color: var(--muted);
+    }
+
+    .mono {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 6.9pt;
+    }
+
+    /* 打印模式：严格 2 页无边距溢出 */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      body { background: #fff; }
+      .screen-bar { display: none !important; }
+      .pages-wrap { padding: 0; gap: 0; display: block; }
+      .sheet {
+        width: 210mm;
+        height: 296.5mm;
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* 手机预览缩小提示 */
+    @media (max-width: 820px) {
+      .pages-wrap { overflow-x: auto; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-bar">
+    <div><strong>🖨️ 考场专属双面 A4 速查纸（严格 2 页 · 1 张 A4 正反打印）</strong>｜打印设置选「双面长边翻转 · 缩放 100% · 无页眉页脚」</div>
+    <div class="btns">
+      <a class="s-btn" href="index.html">← 返回主讲义</a>
+      <button class="s-btn print" onclick="window.print()">🖨️ 一键打印 / 导出 PDF</button>
+    </div>
+  </div>
+
+  <div class="pages-wrap">
+    <!-- =======================================================
+         PAGE 1 · 正面（线代 + 第1章 + 第5章 + 第6章）
+         ======================================================= -->
+    <section class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">数值分析 · 半开卷双面 A4 速查纸（正面 · 线代 / 第 1 / 5 / 6 章）</div>
+        <div class="sheet-sub">零死背版｜考场直接定位套算｜第 1 / 2 页</div>
+      </div>
+
+      <!-- ① 线代急救 + ② 误差/范数/条件数 -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="ch"><span>① 线代考场急救（5 个机械动作）</span><span class="tag">正面①</span></div>
+          <p><strong>1. 矩阵乘法</strong>（验算 $LU=A$）：$c_{ij}=\sum_{k=1}^3 a_{ik}b_{kj}$（行×列），抽查 $(2,2),(3,2),(3,3)$ 即可抓错。</p>
+          <p><strong>2. 3 阶行列式</strong>（按第 1 行展开，符号 <code>+ - +</code>）：</p>
+          <div class="eq">$\det\!\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)$</div>
+          <p>三对角时 $c=g=0$，砍成两项：$a(ei-fh)-bdi$。</p>
+          <p><strong>3. 对称三对角特征值秒杀</strong>（验算谱半径用，卷面仍写展开式）：</p>
+          <div class="eq">$\begin{pmatrix}p&q&0\\q&p&q\\0&q&p\end{pmatrix}\!\implies\!\lambda_1=p,\;\lambda_{2,3}=p\pm\sqrt{2}\,|q|$</div>
+          <p><strong>4. 谱半径定义</strong>：<span class="hl">$\rho(A)=\max_i |\lambda_i|$</span>（特征值模的最大值）。</p>
+          <p><strong>5. 前代/回代</strong>：前代 $Ly=b$ 从上往下；回代 $Ux=y$ 从下往上。</p>
+          <p><strong>6. 2 阶求逆</strong>（<span class="hl">主互换、副变号、除 $\det$</span>）：</p>
+          <div class="eq">$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$</div>
+          <div class="warn"><b>防错：</b>① 勿忘前面 $\frac{1}{ad-bc}$；② 副对角 $b,c$ 只变号不互换！</div>
+        </div>
+
+        <div class="card">
+          <div class="ch"><span>② 第 1 章误差 · 范数 · 条件数</span><span class="tag">正面②</span></div>
+          <table>
+            <tr><th style="width:24%;">误差类型</th><th>产生原因（填空原词）</th></tr>
+            <tr><td><strong>模型误差</strong></td><td>数学模型与实际问题抽象简化之间的误差</td></tr>
+            <tr><td><strong>观测误差</strong></td><td>初始参数 / 测量数据不准确</td></tr>
+            <tr><td><strong>截断/方法误差</strong></td><td><span class="hl">近似数学方法代精确</span>（如泰勒展开有限项）</td></tr>
+            <tr><td><strong>舍入误差</strong></td><td>计算机<span class="hl">字长有限</span>对小数四舍五入</td></tr>
+          </table>
+          <p><strong>范数公理</strong>：① 正定性 $\|x\|\ge 0, (=0\Leftrightarrow x=0)$；② 齐次性 $\|\alpha x\|=|\alpha|\|x\|$；③ 三角不等式 $\|x+y\|\le\|x\|+\|y\|$；④ <strong>相容性(矩阵)</strong> $\|AB\|\le\|A\|\|B\|$。</p>
+          <table>
+            <tr><th>范数</th><th>向量 $x$</th><th>矩阵 $A=(a_{ij})$</th><th>速记</th></tr>
+            <tr><td>$1$-范数</td><td>$\sum|x_i|$</td><td>$\max_j\sum_i|a_{ij}|$</td><td><span class="hl">最大列和</span></td></tr>
+            <tr><td>$\infty$-范数</td><td>$\max_i|x_i|$</td><td>$\max_i\sum_j|a_{ij}|$</td><td><span class="hl">最大行和</span></td></tr>
+            <tr><td>$2$-范数</td><td>$\sqrt{\sum x_i^2}$</td><td>$\sqrt{\rho(A^TA)}$</td><td>谱范数</td></tr>
+            <tr><td>$F$-范数</td><td>—</td><td>$\sqrt{\sum\sum a_{ij}^2}$</td><td>平方和开根</td></tr>
+          </table>
+          <p><strong>条件数</strong>：<span class="hl">$\operatorname{cond}(A)=\|A^{-1}\|\cdot\|A\|\ge 1$</span>（接近 $1$ <strong>良态</strong>；$\gg 1$ <strong>病态</strong>；录音提示 $>10,100$ 量级算大）。2 阶非奇异阵恒有 $\operatorname{cond}_1(A)=\operatorname{cond}_\infty(A)$。</p>
+          <div class="tip"><b>录音提示：</b>开不尽根号（如 $\sqrt{30}$）直接留根号或写小数都算对！<br/><b>平方根法（Cholesky $A=LL^T$）：</b>仅适用于<span class="hl">对称正定矩阵</span>。</div>
+        </div>
+      </div>
+
+      <!-- ③ 第 5 章 直接三角分解（Doolittle）& 追赶法 -->
+      <div class="card green">
+        <div class="ch"><span>③ 第 5 章 · 直接三角分解（杜利特尔 Doolittle LU）与追赶法</span><span class="tag">正面③</span></div>
+        <div class="grid-13">
+          <div>
+            <p><strong>一般 3 阶 Doolittle LU 分解</strong>（别名：直接三角分解；$L$ 单位下三角，$U$ 上三角）：</p>
+            <div class="eq">$A=LU=\begin{pmatrix}1&0&0\\l_{21}&1&0\\l_{31}&l_{32}&1\end{pmatrix}\begin{pmatrix}u_{11}&u_{12}&u_{13}\\0&u_{22}&u_{23}\\0&0&u_{33}\end{pmatrix}$</div>
+            <ol>
+              <li><strong>$U$ 第 1 行</strong>：$u_{11}=a_{11},\; u_{12}=a_{12},\; u_{13}=a_{13}$（照抄第 1 行）</li>
+              <li><strong>$L$ 第 1 列</strong>：$l_{21}=a_{21}/u_{11},\; l_{31}=a_{31}/u_{11}$</li>
+              <li><strong>$U$ 第 2 行</strong>：$u_{22}=a_{22}-l_{21}u_{12},\; u_{23}=a_{23}-l_{21}u_{13}$</li>
+              <li><strong>$L$ 第 2 列</strong>：$l_{32}=(a_{32}-l_{31}u_{12})/u_{22}$</li>
+              <li><strong>$U$ 第 3 行</strong>：$u_{33}=a_{33}-l_{31}u_{13}-l_{32}u_{23}$</li>
+              <li><strong>通式</strong>：$u_{ri}=a_{ri}-\sum_{k=1}^{r-1}l_{rk}u_{ki}\;(i\ge r)$；$l_{ir}=(a_{ir}-\sum_{k=1}^{r-1}l_{ik}u_{kr})/u_{rr}\;(i&gt;r)$。</li>
+              <li><strong>求解</strong>：① 前代解 $Ly=b$（$y_1=b_1,\; y_i=b_i-\sum_{k=1}^{i-1}l_{ik}y_k$）；② 回代解 $Ux=y$（$x_n=y_n/u_{nn},\; x_i=(y_i-\sum_{k=i+1}^n u_{ik}x_k)/u_{ii}$）。</li>
+            </ol>
+            <div class="warn smat"><b>PPT 例 5 笔误防坑：</b>$A=\begin{pmatrix}1&2&3\\2&5&2\\3&1&5\end{pmatrix},b=\begin{pmatrix}14\\18\\20\end{pmatrix}$ 原图误印 $l_{21}=1$，正确值为 <span class="hl">$l_{21}=2$</span>！得 $L=\begin{pmatrix}1&0&0\\2&1&0\\3&-5&1\end{pmatrix},U=\begin{pmatrix}1&2&3\\0&1&-4\\0&0&-24\end{pmatrix}$，$y=(14,-10,-72)^T$，$x=(1,2,3)^T$。</div>
+          </div>
+
+          <div>
+            <p><strong>三对角追赶法</strong>：主对角 $b_i$、下副 $a_i\,(i\ge 2)$、上副 $c_i\,(i\le n-1)$、右端 $f_i$。</p>
+            <table style="margin-top:0.8mm;">
+              <tr><th style="width:52%;background:#dcfce7;color:#14532d;">✅ 约定 B（作业主用：$L$ 对角为 1）</th><th style="background:#fef3c7;color:#78350f;">对照：约定 A（PPT：$U$ 对角为 1）</th></tr>
+              <tr>
+                <td class="smat">
+                  $L=\begin{pmatrix}1&&\\l_2&1&\\&\ddots&\ddots\end{pmatrix},\; U=\begin{pmatrix}u_1&c_1&\\&u_2&\ddots\\&&u_n\end{pmatrix}$<br/>
+                  <b>分解：</b>$u_1=b_1$；$i=2\dots n$：<br/>
+                  $l_i=a_i/u_{i-1},\; u_i=b_i-l_i c_{i-1}$<br/>
+                  <b>追($Ly=f$)：</b>$y_1=f_1$；$y_i=f_i-l_i y_{i-1}$<br/>
+                  <b>赶($Ux=y$)：</b>$x_n=y_n/u_n$；<br/>
+                  $x_i=(y_i-c_i x_{i+1})/u_i$
+                </td>
+                <td class="smat">
+                  $L=\begin{pmatrix}\alpha_1&&\\a_2&\alpha_2&\\&\ddots&\ddots\end{pmatrix},\; U=\begin{pmatrix}1&\beta_1&\\&1&\ddots\\&&1\end{pmatrix}$<br/>
+                  <b>分解：</b>$\alpha_1=b_1,\;\beta_1=c_1/\alpha_1$；<br/>
+                  $\alpha_i=b_i-a_i\beta_{i-1},\;\beta_i=c_i/\alpha_i$<br/>
+                  <b>追($Ly=f$)：</b>$y_1=f_1/\alpha_1$；<br/>
+                  $y_i=(f_i-a_i y_{i-1})/\alpha_i$<br/>
+                  <b>赶($Ux=y$)：</b>$x_n=y_n,\; x_i=y_i-\beta_i x_{i+1}$
+                </td>
+              </tr>
+            </table>
+            <p style="font-size:7.1pt;margin-top:1mm;"><strong>图 1 原型核对（约定 B）</strong>：$b=(2,2,2),a=(-,-1,-1),c=(-1,-1,-),f=(1,0,1)$<br/>
+            $\Rightarrow u=(2,\tfrac{3}{2},\tfrac{4}{3}),\; l=(-\tfrac{1}{2},-\tfrac{2}{3}),\; y=(1,\tfrac{1}{2},\tfrac{4}{3}),\; T=(1,1,1)^T$。</p>
+            <p style="font-size:7.1pt;"><strong>列主元原则</strong>：每步在 $|a_{ik}^{(k-1)}|\,(i\ge k)$ 中选最大元换行消元，避免除零及小主元放大舍入误差。追赶法计算量仅 $O(n)$，三对角严格对角占优时必无零主元。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 第 6 章 Jacobi / GS 迭代与谱半径 -->
+      <div class="card red">
+        <div class="ch"><span>④ 第 6 章 · Jacobi 与 Gauss-Seidel 迭代法及谱半径</span><span class="tag">正面④</span></div>
+        <div class="warn smat" style="margin-top:0;"><b>头号符号红线：$A = D - L - U$ 中 $L$、$U$ 存的是相反数！</b> 例：$A=\begin{pmatrix}4&-1&0\\-1&4&-1\\0&-1&4\end{pmatrix}$ $\implies$ $D=\operatorname{diag}(4,4,4)$，$L=\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}$，$U=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$（<strong>副对角变成 $+1$！</strong>）</div>
+        <div class="grid-2" style="margin-top:1.2mm;">
+          <div>
+            <table>
+              <tr><th>项目</th><th>Jacobi 迭代法</th><th>Gauss-Seidel 迭代法</th></tr>
+              <tr><td><strong>分裂 $M-N$</strong></td><td>$M=D,\; N=L+U$</td><td>$M=D-L,\; N=U$</td></tr>
+              <tr><td><strong>迭代矩阵</strong></td><td><span class="hl">$J=D^{-1}(L+U)$</span></td><td><span class="hl">$G=(D-L)^{-1}U$</span></td></tr>
+              <tr><td><strong>常数项 $f$</strong></td><td>$D^{-1}b$</td><td>$(D-L)^{-1}b$</td></tr>
+              <tr><td><strong>分量格式</strong></td><td>右边<strong>全用 $(k)$</strong></td><td>$j&lt;i$ 立即用 <strong>$(k+1)$</strong></td></tr>
+            </table>
+            <p style="font-size:7.2pt;"><strong>分量通式</strong>：<br/>
+            • J：$x_i^{(k+1)}=\dfrac{1}{a_{ii}}\Big(b_i-\sum_{j\neq i}a_{ij}x_j^{(k)}\Big)$<br/>
+            • GS：$x_i^{(k+1)}=\dfrac{1}{a_{ii}}\Big(b_i-\sum_{j=1}^{i-1}a_{ij}x_j^{(k+1)}-\sum_{j=i+1}^n a_{ij}x_j^{(k)}\Big)$</p>
+          </div>
+          <div>
+            <p><strong>收敛判定与比较定理</strong>：</p>
+            <ul>
+              <li><strong>充要条件</strong>：对任意初值收敛 $\iff$ <span class="hl">$\rho(B) &lt; 1$</span>（且 $\|B\|&lt;1$ 为充分条件）。</li>
+              <li><strong>充分条件</strong>：$A$ <strong>严格对角占优</strong>（每行 $|a_{ii}|&gt;\sum_{j\neq i}|a_{ij}|$）$\implies$ J 和 GS 都收敛。</li>
+              <li><strong>三对角神器</strong>：<span class="hl">$\rho(G) = [\rho(J)]^2$</span>！算完必平方自检！</li>
+              <li><strong>快慢比较</strong>：谱半径越小收敛越快（$\rho(J)&lt;1$ 时 GS 更快，约快 2 倍）。</li>
+            </ul>
+            <div class="tip smat"><b>求 $\rho(G)$ 免求逆神技：</b>直接解 $\det(\lambda(D-L)-U)=0$！<br/>
+            <b>图 2 原型核对：</b>$d=4$，特征值 $J\!:0,\pm\frac{\sqrt{2}}{4}\Rightarrow \rho(J)=\frac{\sqrt{2}}{4}\approx 0.35355$；<br/>
+            $\det\begin{pmatrix}4\lambda&-1&0\\-\lambda&4\lambda&-1\\0&-\lambda&4\lambda\end{pmatrix}=8\lambda^2(8\lambda-1)=0\Rightarrow \rho(G)=\frac{1}{8}=0.125$。</div>
+          </div>
+        </div>
+        <div class="eq" style="text-align:left;padding:0.9mm 2mm;font-size:7.15pt;">
+          <strong>图 2 原型分量模板（$A$ 主对角 4、副对角 $-1$）：</strong>
+          J：$\begin{cases}x_1^{(k+1)}=\frac{1}{4}(b_1+x_2^{(k)})\\x_2^{(k+1)}=\frac{1}{4}(b_2+x_1^{(k)}+x_3^{(k)})\\x_3^{(k+1)}=\frac{1}{4}(b_3+x_2^{(k)})\end{cases}$ &nbsp;&nbsp;|&nbsp;&nbsp;
+          GS：$\begin{cases}x_1^{(k+1)}=\frac{1}{4}(b_1+x_2^{(k)})\\x_2^{(k+1)}=\frac{1}{4}(b_2+\mathbf{x_1^{(k+1)}}+x_3^{(k)})\\x_3^{(k+1)}=\frac{1}{4}(b_3+\mathbf{x_2^{(k+1)}})\end{cases}$
+        </div>
+      </div>
+
+      <!-- 底部辅助：填空极简速查（第 1/5/6 章）+ 计算防错清单 -->
+      <div class="grid-2">
+        <div class="card amber">
+          <div class="ch"><span>📌 正面速查：第 1 / 5 / 6 章高频填空关键词</span><span class="tag">直查</span></div>
+          <ul style="font-size:7.1pt;">
+            <li><strong>范数 3+1 公理</strong>：正定、齐次、三角不等式 +（矩阵）相容性</li>
+            <li><strong>列主元</strong>：选当前列及下方<strong>绝对值最大</strong>元换行消元</li>
+            <li><strong>直接三角分解 = 杜利特尔（Doolittle）</strong>：$L$ 单位下三角、$U$ 上三角</li>
+            <li><strong>平方根法（Cholesky $A=LL^T$）</strong>：对称正定矩阵</li>
+            <li><strong>追赶法</strong>：三对角方程组，$O(n)$ 计算量</li>
+            <li><strong>良态 vs 病态</strong>：$\operatorname{cond}(A)\approx 1$ 良态；$\gg 1$ 病态</li>
+            <li><strong>谱半径与快慢</strong>：$\rho(B)&lt;1$ 收敛；越小越快；三对角 $\rho(G)=\rho(J)^2$</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <div class="ch"><span>🔍 考场第 5/6 章防算错自检 5 条</span><span class="tag">必扫</span></div>
+          <ol style="font-size:7.1pt;">
+            <li>Doolittle 算完 $L,U$，<strong>立刻抽乘 $(2,2),(3,2),(3,3)$</strong> 核对是否等于 $A$。</li>
+            <li>Doolittle 里 $u_{11}\neq 1$ 时，算 $l_{21},l_{31}$ <strong>别忘除以 $u_{11}$</strong>。</li>
+            <li>追赶法先看题干：<span class="hl">$L$ 单位下二对角 → 约定 B</span>；$U$ 单位 → 约定 A。</li>
+            <li>Jacobi/GS 矩阵分裂 $A=D-L-U$，<strong>副对角 $-1$ 进 $L,U$ 变 $+1$</strong>。</li>
+            <li>算完 $\rho(J)$ 和 $\rho(G)$，立刻检查三对角关系 $\rho(G)=\rho(J)^2$ 是否吻合。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <span>数值分析 · 半开卷双面 A4 速查纸（所有数值已 Python 复核）</span>
+        <span>正面（Page 1 / 2）· 翻面看第 7 / 9 章 + 6 大简答采分骨架 →</span>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 2 · 背面（第7章 + 第9章 + 6大简答骨架 + 填空汇总）
+         ======================================================= -->
+    <section class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">数值分析 · 半开卷双面 A4 速查纸（背面 · 第 7 / 9 章 + 6 简答 + 填空库）</div>
+        <div class="sheet-sub">零死背版｜考场直接定位套算｜第 2 / 2 页</div>
+      </div>
+
+      <!-- ⑤ 第 7 章 非线性方程求根 -->
+      <div class="card">
+        <div class="ch"><span>⑤ 第 7 章 · 非线性方程求根（二分 / 不动点 / 牛顿 / 双点弦截）</span><span class="tag">背面⑤</span></div>
+        <table>
+          <tr><th style="width:14%;">方法</th><th style="width:45%;">迭代公式 / 误差界</th><th style="width:19%;">初值 / 导数</th><th style="width:22%;">单根收敛阶</th></tr>
+          <tr>
+            <td><strong>二分法</strong></td>
+            <td>$x_k=\frac{a_k+b_k}{2}$，异号保留半区间；$|x^*-x_k|\le\dfrac{b_k-a_k}{2}=\dfrac{b-a}{2^{k+1}}$</td>
+            <td>$[a,b]$ 异号 / 不用导数</td>
+            <td>线性（每步误差减半）</td>
+          </tr>
+          <tr>
+            <td><strong>不动点</strong></td>
+            <td>$x_{k+1}=\phi(x_k)$；局部收敛：<span class="hl">$|\phi'(x^*)|&lt;1$</span>；全局：$\phi\in[a,b]$ 且 $|\phi'|\le L&lt;1$</td>
+            <td>1 初值 / 判敛需 $\phi'$</td>
+            <td>$\phi'(x^*)\neq 0$:1阶；$=0$:$\ge 2$阶</td>
+          </tr>
+          <tr>
+            <td><strong>牛顿法</strong><br/><span style="font-size:6.4pt;color:#475569;">(切线法)</span></td>
+            <td><span class="hl">$x_{k+1}=x_k-\dfrac{f(x_k)}{f'(x_k)}$</span> &nbsp;（已知 $m$ 重根修正：$x_k-m\frac{f}{f'}$）</td>
+            <td>1 初值 / <span class="hl">需算 $f'$</span></td>
+            <td>单根 <span class="hl">2 阶（平方）</span>；<br/>重根退化为 <strong>1 阶（线性）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>双点弦截</strong></td>
+            <td><span class="hl">$x_{k+1}=x_k-\dfrac{f(x_k)}{f(x_k)-f(x_{k-1})}(x_k-x_{k-1})$</span> $=\dfrac{x_{k-1}f_k-x_kf_{k-1}}{f_k-f_{k-1}}$</td>
+            <td><span class="hl">2 初值 / 免导数</span></td>
+            <td><span class="hl">$\dfrac{1+\sqrt{5}}{2}\approx 1.618$ 阶</span>（超线性）</td>
+          </tr>
+        </table>
+        <div class="grid-2" style="margin-top:0.8mm;">
+          <div class="warn" style="margin:0;"><b>二分次数反推 &amp; 误差界口径：</b>要求精度 $\varepsilon$ 时解 $\frac{b-a}{2^{k+1}}&lt;\varepsilon$。做完 2 次二分报答案最稳写法：<strong>同时写新区间 $[a_2,b_2]$、区间长度 $b_2-a_2$ 及取中点误差界 $\frac{b_2-a_2}{2}$</strong>！</div>
+          <div class="tip" style="margin:0;"><b>计算器 <code>Ans</code> 键：</b>输初值按 <code>=</code>，再输 <span class="mono">Ans-(f(Ans))/(f'(Ans))</span>，连按 <code>=</code> 逐次出结果。<strong>中间留 6–7 位，最终按题干四舍五入留 5 位！</strong></div>
+        </div>
+        <p style="font-size:7pt;margin-top:0.8mm;"><strong>图 1 原型核对值</strong>（$f(x)=x^3-2x-5=0$，$f'(x)=3x^2-2$，$f(2)=-1, f(3)=16$）：
+          二分 2 次：$[2,3]\!\to\![2,2.5]\!\to\![2,2.25]$（长 $0.25$，中点误差界 $0.125$）；
+          牛顿 $V_0=2$：$V_1=2.10000,\; V_2=2.0945681\approx\mathbf{2.09457}$；
+          弦截 $l_0=2,l_1=3$：$l_2=\frac{35}{17}\approx\mathbf{2.05882}$。</p>
+      </div>
+
+      <!-- ⑥ 第 9 章 改进欧拉与三阶/四阶 R-K 法 -->
+      <div class="card green">
+        <div class="ch"><span>⑥ 第 9 章 · 常微分方程数值解（欧拉 / 改进欧拉 / 常用三阶 &amp; 经典四阶 R-K）</span><span class="tag">背面⑥</span></div>
+        <div class="grid-2">
+          <div>
+            <p><strong>改进欧拉公式</strong>（任选一种写法，完全等价！）：</p>
+            <div class="eq" style="text-align:left;padding:0.8mm 1.5mm;">
+              <strong>预测-校正：</strong>$\bar{y}_{n+1}=y_n+hf(x_n,y_n)$<br/>
+              $y_{n+1}=y_n+\dfrac{h}{2}\big[f(x_n,y_n)+f(x_{n+1},\bar{y}_{n+1})\big]$
+            </div>
+            <div class="eq" style="text-align:left;padding:0.8mm 1.5mm;">
+              <strong>平均斜率式：</strong>$y_p=y_n+hf(x_n,y_n)$，$y_c=y_n+hf(x_{n+1},y_p)$<br/>
+              $y_{n+1}=\dfrac{1}{2}(y_p+y_c)$
+            </div>
+            <p><strong>常用库塔三阶 R-K 公式</strong>（3 次 $f$，误差 $O(h^4)$）：</p>
+            <div class="eq" style="text-align:left;padding:0.8mm 1.5mm;">
+              $K_1=f(x_n,y_n)$，$\; K_2=f(x_n+\frac{h}{2},\,y_n+\frac{h}{2}K_1)$<br/>
+              $K_3=f(x_n+h,\,y_n-hK_1+2hK_2)$<br/>
+              $y_{n+1}=y_n+\dfrac{h}{6}(K_1+4K_2+K_3)$
+            </div>
+          </div>
+          <div>
+            <p><strong>经典四阶显式 R-K 公式（PPT 式 3.13 · 批卷唯一标准！）</strong></p>
+            <div class="eq" style="text-align:left;padding:0.9mm 1.8mm;">
+              $K_1=f(x_n,\; y_n)$<br/>
+              $K_2=f\!\left(x_n+\dfrac{h}{2},\; y_n+\dfrac{h}{2}K_1\right)$<br/>
+              $K_3=f\!\left(x_n+\dfrac{h}{2},\; y_n+\dfrac{h}{2}K_2\right)$<br/>
+              $K_4=f(x_n+h,\; y_n+hK_3)$<br/>
+              <span class="hl">$y_{n+1}=y_n+\dfrac{h}{6}(K_1+2K_2+2K_3+K_4)$</span>
+            </div>
+            <div class="warn"><b>3 个易错点：</b>① $K_2,K_3$ 别漏乘 $\frac{h}{2}$；② $K_4$ 用的是 $x_n+h$ 与 $y_n+hK_3$（没有 $\frac{1}{2}$）；③ 算第 2 步时 $x_1=x_0+h$ 别忘代进 $f$！</div>
+          </div>
+        </div>
+        <table style="margin-top:0.8mm;">
+          <tr><th>方法</th><th>公式特征 / 计算量</th><th>局部截断误差</th><th>精度阶数 $p$</th><th>绝对稳定区间（$y'=\lambda y,\lambda&lt;0$）</th></tr>
+          <tr><td><strong>向前欧拉</strong></td><td>$y_{n+1}=y_n+hf(x_n,y_n)$（1 次 $f$，显式）</td><td><span class="hl">$O(h^2)$</span></td><td><strong>1 阶</strong></td><td><span class="hl">$-2&lt;h\lambda&lt;0$</span>（$0&lt;h&lt;2/|\lambda|$）</td></tr>
+          <tr><td><strong>向后欧拉</strong></td><td>$y_{n+1}=y_n+hf(x_{n+1},y_{n+1})$（隐式）</td><td>$O(h^2)$</td><td>1 阶</td><td>$-\infty&lt;h\lambda&lt;0$（<strong>A-稳定</strong>）</td></tr>
+          <tr><td><strong>梯形 / 改进欧拉</strong></td><td>梯形隐式 A-稳定；改进欧拉显式（2 次 $f$）</td><td><span class="hl">$O(h^3)$</span></td><td><strong>2 阶</strong></td><td>梯形 A-稳定；改进欧拉 $-2&lt;h\lambda&lt;0$</td></tr>
+          <tr><td><strong>库塔三阶 / 经典四阶 R-K</strong></td><td>显式；三阶 3 次 $f$ / 四阶 <strong>4 次 $f$</strong></td><td><span class="hl">$O(h^4)$ / $O(h^5)$</span></td><td><strong>3 阶 / 4 阶</strong></td><td>$-2.51&lt;h\lambda&lt;0$ / $-2.78&lt;h\lambda&lt;0$</td></tr>
+        </table>
+        <p style="font-size:6.95pt;margin-top:0.5mm;"><strong>图 3 原型核对值</strong>（$N'=t+N,\;N(0)=1,\;h=0.1$）：改进欧拉 $N_1=\mathbf{1.11},\; N_2=\mathbf{1.24205}$；四阶 R-K $K_1=1,K_2=1.1,K_3=1.105,K_4=1.2105\Rightarrow N_1\approx\mathbf{1.110342}$。<strong>规律</strong>：所有显式方法都不是 A-稳定的！</p>
+      </div>
+
+      <!-- ⑦ 6 大简答母题满分采分骨架 -->
+      <div class="card amber">
+        <div class="ch"><span>⑦ 6 大简答母题 · 满分采分骨架（考试直接按序号组织成流畅句子！）</span><span class="tag">背面⑦</span></div>
+        <div class="sa-grid">
+          <div class="sa-item">
+            <div class="sa-q">简答 1 · 列主元高斯消去法思想 &amp; 改善哪类问题？</div>
+            ① <b>思想</b>：第 $k$ 步消元前，在第 $k$ 列主对角及下方元素 $|a_{ik}^{(k-1)}|\,(i\ge k)$ 中选<span class="hl">绝对值最大元作主元</span>，换行至主对角位置再消元。<br/>
+            ② <b>改善难题</b>：避免主元为零无法消元，及<span class="hl">小主元作分母导致乘数过大、舍入误差急剧放大</span>，提高数值稳定性。
+          </div>
+          <div class="sa-item">
+            <div class="sa-q">简答 2 · 矩阵条件数定义 &amp; 很大时方程组有何特点？</div>
+            ① <b>定义</b>：非奇异阵 $A$ 的条件数 <span class="hl">$\operatorname{cond}(A)=\|A^{-1}\|\cdot\|A\|\ge 1$</span>，衡量矩阵病态程度及解对误差敏感性。<br/>
+            ② <b>特点</b>：很大时称为<span class="hl">病态方程组</span>，$A$ 或 $b$ 的微小扰动（测量/舍入误差）会导致解 $x$ 产生<span class="hl">巨大变化</span>，数值解失真不可靠。
+          </div>
+          <div class="sa-item">
+            <div class="sa-q">简答 3 · 牛顿法单根收敛阶 &amp; 为何快于二分法？</div>
+            牛顿法在单根附近具有<span class="hl">二阶收敛（平方收敛）</span>（$|e_{k+1}|\approx C|e_k|^2$，每步有效数字约翻倍）；二分法仅利用符号信息每次区间减半，属<span class="hl">线性收敛</span>（误差每步缩小为 $\frac{1}{2}$）。故牛顿法远快于二分法。
+          </div>
+          <div class="sa-item">
+            <div class="sa-q">简答 4 · 双点弦截法与牛顿法的两点主要区别？</div>
+            ① <b>导数与初值</b>：牛顿法需算 $f'(x_k)$，只需 <span class="hl">1 个初值</span>；弦截法用差商近似导数，<span class="hl">不需算导数</span>，需 <span class="hl">2 个初值</span>。<br/>
+            ② <b>收敛阶</b>：牛顿法单根 <span class="hl">2 阶收敛</span>；弦截法超线性收敛，阶数 <span class="hl">$\frac{1+\sqrt{5}}{2}\approx 1.618$</span>，略慢但每步计算量小。
+          </div>
+          <div class="sa-item">
+            <div class="sa-q">简答 5 · 局部截断误差定义 &amp; $O(h^{p+1})$ 是几阶？</div>
+            设 $y(x)$ 为精确解，从精确值 $y(x_n)$ 出发单步计算一步的误差 <span class="hl">$T_{n+1}=y(x_{n+1})-y(x_n)-h\varphi(x_n,y(x_n),h)$</span> 称为局部截断误差。若最大整数 $p$ 使 $T_{n+1}=O(h^{p+1})$，则该方法为 <span class="hl">$p$ 阶方法（具有 $p$ 阶精度）</span>。
+          </div>
+          <div class="sa-item">
+            <div class="sa-q">简答 6 · 向前欧拉解 $y'=-100y$，步长 $h$ 为何不能任选？</div>
+            代入向前欧拉得 $y_{n+1}=(1-100h)y_n=(1-100h)^{n+1}y_0$。为保证<span class="hl">绝对稳定</span>（误差不指数放大），需 <span class="hl">$|1-100h|&lt;1 \iff 0&lt;h&lt;0.02$</span>。若 $h\ge 0.02$，误差放大甚至振荡发散，故步长不能任意选（显式法刚性限制）。
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑧ 30 问高频填空极简速查表 + 交卷前检查 -->
+      <div class="card purple">
+        <div class="ch"><span>⑧ 高频填空 1 秒直查表（覆盖全部 20 空可能考点）</span><span class="tag">背面⑧</span></div>
+        <div class="grid-3" style="font-size:6.85pt;line-height:1.26;">
+          <div>
+            <b>[第 1/5 章]</b><br/>
+            • 模型误差：模型与实际间<br/>
+            • 截断=方法误差：近似代精确<br/>
+            • 舍入误差：计算机字长有限<br/>
+            • 向量范数 3 公理：正定/齐次/三角<br/>
+            • 矩阵范数第 4 公理：相容性<br/>
+            • $\|A\|_1$ 最大列和；$\|A\|_\infty$ 最大行和<br/>
+            • $\|A\|_2=\sqrt{\rho(A^TA)}$<br/>
+            • $\operatorname{cond}(A)=\|A^{-1}\|\|A\|\ge 1$<br/>
+            • Doolittle：$L$ 单位下，$U$ 上<br/>
+            • Cholesky 平方根：对称正定
+          </div>
+          <div>
+            <b>[第 6/7 章]</b><br/>
+            • 谱半径 $\rho(A)=\max|\lambda_i|$<br/>
+            • 迭代收敛充要：$\rho(B)&lt;1$<br/>
+            • 严格对角占优 $\Rightarrow$ J/GS 都收敛<br/>
+            • $J=D^{-1}(L+U)$；$G=(D-L)^{-1}U$<br/>
+            • 三对角：$\rho(G)=[\rho(J)]^2$<br/>
+            • 谱半径越小，收敛越快<br/>
+            • 二分误差界：$(b-a)/2^{k+1}$<br/>
+            • 不动点局部收敛：$|\phi'(x^*)|&lt;1$<br/>
+            • 牛顿别名切线法；单根 2 阶/重根 1 阶<br/>
+            • 双点弦截阶数：$(1+\sqrt{5})/2\approx 1.618$
+          </div>
+          <div>
+            <b>[第 9 章 &amp; 补充]</b><br/>
+            • 欧拉(向前/向后)：$O(h^2)$，1 阶<br/>
+            • 改进欧拉/梯形：$O(h^3)$，2 阶<br/>
+            • 库塔三阶：$O(h^4)$，3 阶，3 次 $f$<br/>
+            • 经典四阶 R-K：$O(h^5)$，4 阶，4 次 $f$<br/>
+            • $T_{n+1}=O(h^{p+1})\Rightarrow$ $p$ 阶方法<br/>
+            • 向前欧拉稳定区间：$-2&lt;h\lambda&lt;0$<br/>
+            • 向后欧拉/梯形：A-稳定<br/>
+            • 所有显式法都<strong>不是</strong> A-稳定<br/>
+            • <b>牛顿重根修正</b>：已知 $m$ 重用 $m\frac{f}{f'}$<br/>
+            • <b>弦截公式防写反</b>：分母 $(f_k-f_{k-1})$ 对应 $(x_k-x_{k-1})$
+          </div>
+        </div>
+      </div>
+
+      <!-- 交卷前 3 分钟保分检查 -->
+      <div class="card red" style="padding:1.2mm 2.2mm;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6mm;font-size:7pt;">
+          <span><strong style="color:#b91c1c;">⏰ 考场最后 3 分钟检查：</strong>① 所有数值题<strong>是否按要求保留小数位数</strong>（如 5 位）？ ② LU 是否写了 $L$、$U$ 矩阵本身而非只写 $x$？ ③ Jacobi/GS 是否写了<strong>分量格式 + 是否收敛 + 谁更快</strong>？ ④ 改进欧拉与 R-K 是否写出了<strong>每一步的 $K_i$ 数值</strong>（挣满步骤分）？ ⑤ 填空无空题！</span>
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <span>数值分析 · 半开卷双面 A4 速查纸（所有数值已 Python 复核）</span>
+        <span>← 翻面看线代 / 第 1 / 5 / 6 章｜背面（Page 2 / 2）</span>
+      </div>
+    </section>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    function runKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false,
+          strict: 'ignore'
+        });
+      }
+    }
+    window.addEventListener('load', runKaTeX);
+  </script>
+</body>
+</html>
