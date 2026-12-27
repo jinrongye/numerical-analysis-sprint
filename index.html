@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>数值分析 · 2天半开卷极限冲刺讲义</title>
+  <meta name="description" content="零死背半开卷冲刺讲义：2天6–8小时稳拿70–75+，覆盖全部上课原型题、同源变式题、简答采分点、30问填空库与双面A4打印速查纸。" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuBtn" class="menu-btn" aria-label="打开目录">☰</button>
+      <div class="brand">
+        <span class="brand-pill">半开卷</span>
+        <span>数值分析 2 天冲刺讲义</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="focusBtn" class="tb-btn" title="淡化解释文字，只高亮公式与采分点">
+        <span class="icon">🎯</span><span class="tb-label">只看重点</span>
+      </button>
+      <button id="expandAllBtn" class="tb-btn" title="一键展开或收起全部解析">
+        <span class="icon">📖</span><span class="tb-label">展开解析</span>
+      </button>
+      <button id="themeBtn" class="tb-btn" title="切换浅色/暗黑护眼模式">
+        <span class="icon">🌙</span>
+      </button>
+      <a href="a4-cheatsheet.html" class="tb-btn a4-cta" title="打开严格双面2页A4可打印速查纸">
+        <span>🖨️</span><span class="tb-label">双面 A4 纸</span>
+      </a>
+    </div>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- 左侧目录 -->
+  <aside class="sidebar" aria-label="课程目录">
+    <div class="progress-card">
+      <div class="progress-top">
+        <span>冲刺进度</span>
+        <span id="progressText">0 / 7 模块</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+
+    <div class="nav-group-title">Day 1 · 线代 + 第 5 / 6 章（~3.5h）</div>
+    <a class="nav-link" data-mod="m0" href="#m0">
+      <span class="nav-num">0</span>
+      <span class="nav-text">线代考场急救卡</span>
+      <span class="nav-time">25m</span>
+    </a>
+    <a class="nav-link" data-mod="m1" href="#m1">
+      <span class="nav-num">1</span>
+      <span class="nav-text">LU 分解与追赶法</span>
+      <span class="nav-time">65m</span>
+    </a>
+    <a class="nav-link" data-mod="m2" href="#m2">
+      <span class="nav-num">2</span>
+      <span class="nav-text">误差 · 范数 · 条件数</span>
+      <span class="nav-time">40m</span>
+    </a>
+    <a class="nav-link" data-mod="m3" href="#m3">
+      <span class="nav-num">3</span>
+      <span class="nav-text">Jacobi / GS 迭代与谱半径</span>
+      <span class="nav-time">75m</span>
+    </a>
+
+    <div class="nav-group-title">Day 2 · 第 7 / 9 章 + 总攻（~3.5h）</div>
+    <a class="nav-link" data-mod="m4" href="#m4">
+      <span class="nav-num">4</span>
+      <span class="nav-text">二分 · 牛顿 · 双点弦截法</span>
+      <span class="nav-time">75m</span>
+    </a>
+    <a class="nav-link" data-mod="m5" href="#m5">
+      <span class="nav-num">5</span>
+      <span class="nav-text">改进欧拉与 R-K 法</span>
+      <span class="nav-time">75m</span>
+    </a>
+    <a class="nav-link" data-mod="m6" href="#m6">
+      <span class="nav-num">6</span>
+      <span class="nav-text">30 问填空 + 6 简答 + 演练</span>
+      <span class="nav-time">50m</span>
+    </a>
+
+    <a href="a4-cheatsheet.html" class="sidebar-cta">🖨️ 打开双面 A4 速查纸（可打印）</a>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="main">
+    <div class="container">
+      <!-- Hero -->
+      <header class="hero">
+        <div class="hero-tags">
+          <span class="hero-tag">半开卷 · 1 张双面 A4 纸</span>
+          <span class="hero-tag">可用科学计算器</span>
+          <span class="hero-tag">全部答案经 Python 精确验算</span>
+          <span class="hero-tag">零死记硬背</span>
+        </div>
+        <h1>数值分析 · 2 天半开卷极限冲刺讲义</h1>
+        <p>试卷结构：<strong>填空 20 空（20 分）+ 简答 3 题（20 分）+ 计算 5 道（60 分）</strong>。本讲义把所有要背的公式、定义与简答骨架全部装进双面 A4 纸，这 2 天你只需要练会两件事：<strong>5 秒在纸上找到格子 + 拿计算器零失误算对</strong>。</p>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-val">75–85 分</div>
+            <div class="stat-lbl">卷面保底目标（冲稳 70+）</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">6–8 小时</div>
+            <div class="stat-lbl">2 天 × 7 个精选模块</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">6 原型 + 12 变式</div>
+            <div class="stat-lbl">全题 Python 核验零笔误</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">0 死背</div>
+            <div class="stat-lbl">标绿项已全部印上 A4 纸</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 图例 -->
+      <div class="legend" aria-label="色块图例">
+        <span class="legend-item"><span class="dot dot-blue"></span>核心公式 / 套算模板</span>
+        <span class="legend-item"><span class="dot dot-red"></span>考场红线 / 符号避坑</span>
+        <span class="legend-item"><span class="dot dot-green"></span>原型题 &amp; 同源变式</span>
+        <span class="legend-item"><span class="dot dot-amber"></span>简答 / 填空采分点</span>
+        <span class="legend-item"><span class="dot dot-purple"></span>科学计算器操作</span>
+        <span class="legend-item"><span class="a4-badge">✓ 已上 A4 纸</span>不用背，考场直接抄</span>
+      </div>
+
+      <!-- ========================================================
+           MODULE 0 · 线代考场急救卡
+           ======================================================== -->
+      <section class="module" id="m0">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">
+              <span class="day-pill">Day 1 · 25 分钟</span>
+              <span class="score-pill">地基动作（防算错）</span>
+            </div>
+            <h2 class="module-title">模块 0 · 线代考场急救卡（5 个机械动作）</h2>
+          </div>
+          <label class="done-toggle"><input type="checkbox" data-mod="m0" /> 标记已完成</label>
+        </div>
+
+        <p class="soft-text">高数求导你没问题，第 7、9 章直接起飞；唯一会卡脖子的是第 5、6 章里的矩阵运算。下面 <strong>5 个动作不讲理论</strong>，照着位置比划就能算对，全部也已印在双面 A4 纸正面左上角。</p>
+
+        <h3 class="sub">动作 1 · 矩阵乘法（验证 $LU = A$ 专用） <span class="a4-badge">✓ 已上 A4 纸 · 正面①</span></h3>
+        <div class="box box-blue">
+          <div class="box-head">口诀：第 $i$ 行 × 第 $j$ 列 = 结果的第 $(i,j)$ 个数</div>
+          <div class="math-scroll">
+            $$c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + a_{i3}b_{3j}$$
+          </div>
+          <p class="soft-text">考试做完 LU 分解后，<strong>抽查 2–3 个位置</strong>（尤其 $(2,2),(3,2),(3,3)$）乘回去看等不等于原矩阵 $A$，3 秒就能抓出所有符号错误。</p>
+        </div>
+
+        <h3 class="sub">动作 2 · 3 阶行列式展开（算特征多项式专用） <span class="a4-badge">✓ 已上 A4 纸 · 正面①</span></h3>
+        <div class="box box-blue">
+          <div class="box-head">按第 1 行展开模板（符号永远是 <code>+ - +</code>）</div>
+          <div class="math-scroll">
+            $$\det\begin{pmatrix} a & b & c \\ d & e & f \\ g & h & i \end{pmatrix} = a(ei - fh) - b(di - fg) + c(dh - eg)$$
+          </div>
+          <p class="soft-text">三对角矩阵里 $c = 0$、$g = 0$，公式直接砍成两项：$a(ei - fh) - b(di)$！<strong>小例验证</strong>：$\det\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix} = 2(4-1) - (-1)(-2-0) = 6 - 2 = 4$。</p>
+        </div>
+
+        <h3 class="sub">动作 3 · 3 阶对称三对角矩阵求特征值（秒杀谱半径） <span class="a4-badge">✓ 已上 A4 纸 · 正面①</span></h3>
+        <div class="box box-blue">
+          <div class="box-head">万能秒杀公式（只要是 $3\times 3$、主对角全为 $p$、上下副对角全为 $q$）</div>
+          <div class="math-scroll">
+            $$M = \begin{pmatrix} p & q & 0 \\ q & p & q \\ 0 & q & p \end{pmatrix} \implies \text{特征值必为 } \lambda_1 = p,\quad \lambda_{2,3} = p \pm \sqrt{2}\,|q|$$
+          </div>
+          <p class="soft-text">代入检查：图 2 的 $A$（$p=4,q=-1$）特征值是 $4,\,4\pm\sqrt{2}$；它的 Jacobi 矩阵 $J$（$p=0,q=\frac{1}{4}$）特征值是 $0,\,\pm\frac{\sqrt{2}}{4}$！<strong>（注：考卷上仍要写出 $\det(\lambda I - J)=0$ 的展开步骤拿过程分，用这个公式验算答案！）</strong></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="box box-blue" style="margin:0;">
+            <div class="box-head">动作 4 · 前代 $Ly=b$ 与回代 $Ux=y$ <span class="a4-badge">✓ 正面①</span></div>
+            <p style="font-size:13.8px;"><strong>前代（从上往下）</strong>：第 1 行直接得 $y_1$，再代第 2 行求 $y_2$，再代第 3 行求 $y_3$。<br/>
+            <strong>回代（从下往上）</strong>：第 3 行直接得 $x_3$，再代第 2 行求 $x_2$，再代第 1 行求 $x_1$。</p>
+          </div>
+          <div class="box box-blue" style="margin:0;">
+            <div class="box-head">动作 5 · 2 阶矩阵求逆（算条件数） <span class="a4-badge">✓ 正面①</span></div>
+            <div class="math-scroll" style="font-size:13.8px;">
+              $$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
+            </div>
+            <p style="font-size:13px; margin:4px 0 0;">口诀：<mark class="hl">主对角互换，副对角变号，外面除以行列式</mark>。</p>
+          </div>
+        </div>
+
+        <div class="box box-red">
+          <div class="box-head">⚠️ 考场红线：2 阶求逆最易忘的两个点</div>
+          <ul>
+            <li>不要忘写前面的 $\frac{1}{ad - bc}$；</li>
+            <li>副对角元 $b,c$ 是<strong>各自变号</strong>，不是互换位置！</li>
+          </ul>
+        </div>
+
+        <div class="mod-nav">
+          <span></span>
+          <a href="#m1">下一模块：LU 分解与追赶法 →</a>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           MODULE 1 · 第 5 章 直接三角分解（Doolittle LU）与追赶法
+           ======================================================== -->
+      <section class="module" id="m1">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">
+              <span class="day-pill">Day 1 · 65 分钟</span>
+              <span class="score-pill">计算大题必考候选 · 12 分</span>
+            </div>
+            <h2 class="module-title">模块 1 · 直接三角分解（杜利特尔 LU）&amp; 追赶法</h2>
+          </div>
+          <label class="done-toggle"><input type="checkbox" data-mod="m1" /> 标记已完成</label>
+        </div>
+
+        <p class="soft-text">录音 00:01–02:07 与拍图 <code>150d4fd6...jpg</code>、<code>57c0d10d...jpg</code> 反复强调：这一章的核心计算就是<strong>把 $A$ 分解成 $LU$，再解 $Ly=b$ 和 $Ux=y$</strong>。记住别名：<mark class="hl">直接三角分解法 = 杜利特尔（Doolittle）分解</mark>（$L$ 对角线全为 1，$U$ 是上三角）。</p>
+
+        <h3 class="sub">1.1 一般 3 阶矩阵 Doolittle LU 分解模板 <span class="a4-badge">✓ 已上 A4 纸 · 正面③</span></h3>
+        <div class="box box-blue">
+          <div class="box-head">交替计算口诀：先算 $U$ 的一行，再算 $L$ 的一列（不要乱序！）</div>
+          <div class="math-scroll">
+            $$A = LU = \begin{pmatrix} 1 & 0 & 0 \\ l_{21} & 1 & 0 \\ l_{31} & l_{32} & 1 \end{pmatrix} \begin{pmatrix} u_{11} & u_{12} & u_{13} \\ 0 & u_{22} & u_{23} \\ 0 & 0 & u_{33} \end{pmatrix}$$
+          </div>
+          <ol style="font-size:14.2px;">
+            <li><strong>第 1 行 $U$</strong>：$u_{11} = a_{11},\quad u_{12} = a_{12},\quad u_{13} = a_{13}$（照抄第 1 行！）</li>
+            <li><strong>第 1 列 $L$</strong>：$l_{21} = \dfrac{a_{21}}{u_{11}},\quad l_{31} = \dfrac{a_{31}}{u_{11}}$</li>
+            <li><strong>第 2 行 $U$</strong>：$u_{22} = a_{22} - l_{21}u_{12},\quad u_{23} = a_{23} - l_{21}u_{13}$</li>
+            <li><strong>第 2 列 $L$</strong>：$l_{32} = \dfrac{a_{32} - l_{31}u_{12}}{u_{22}}$</li>
+            <li><strong>第 3 行 $U$</strong>：$u_{33} = a_{33} - l_{31}u_{13} - l_{32}u_{23}$</li>
+            <li><strong>求解两步</strong>：前代解 $Ly = b$ 得 $y$；回代解 $Ux = y$ 得 $x$。</li>
+          </ol>
+        </div>
+
+        <div class="box box-red">
+          <div class="box-head">⚠️ 课堂 PPT 例 5 原图笔误提醒</div>
+          <p>课堂拍图 <code>150d4fd6...jpg</code> 上写着 <code>l21 = a21 / u11 = 2/1 = 1</code>，这是<strong>原 PPT 的印刷笔误</strong>！下一行计算 <code>u22 = 5 - 2×2 = 1</code> 实际用的就是正确值 <strong><code>l21 = 2</code></strong>。考场千万别被印象带偏。</p>
+        </div>
+
+        <!-- 原型题 1A -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge">课堂拍图原型 · 例 5</span> 用直接三角分解法（Doolittle）求解方程组</div>
+          <div class="math-scroll">
+            $$\begin{pmatrix} 1 & 2 & 3 \\ 2 & 5 & 2 \\ 3 & 1 & 5 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 14 \\ 18 \\ 20 \end{pmatrix}$$
+          </div>
+          <details class="sol">
+            <summary>已 Python 验算 $LU=A$ 且 $Ax=b$</summary>
+            <div class="sol-body">
+              <p><strong>第 1 步：算 $L, U$ 元素</strong></p>
+              <ul>
+                <li>$u_{11}=1,\; u_{12}=2,\; u_{13}=3$</li>
+                <li>$l_{21}=2/1=2$（纠错 PPT 笔误！），$l_{31}=3/1=3$</li>
+                <li>$u_{22}=5 - 2\times 2 = 1,\; u_{23}=2 - 2\times 3 = -4$</li>
+                <li>$l_{32}=(1 - 3\times 2)/1 = -5$</li>
+                <li>$u_{33}=5 - 3\times 3 - (-5)\times(-4) = 5 - 9 - 20 = -24$</li>
+              </ul>
+              <div class="math-scroll">
+                $$L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 3 & -5 & 1 \end{pmatrix}, \qquad U = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & -4 \\ 0 & 0 & -24 \end{pmatrix}$$
+              </div>
+              <p><strong>第 2 步：前代解 $Ly = b$</strong></p>
+              <p>$y_1 = 14$；$y_2 = 18 - 2(14) = -10$；$y_3 = 20 - 3(14) - (-5)(-10) = 20 - 42 - 50 = -72$。</p>
+              <p><strong>第 3 步：回代解 $Ux = y$</strong></p>
+              <p>$x_3 = (-72)/(-24) = 3$；$x_2 = -10 - (-4)(3) = 2$；$x_1 = 14 - 2(2) - 3(3) = 1$。</p>
+              <p><strong>结论</strong>：$x = (1,\; 2,\; 3)^T$。回代原方程检查：$1+4+9=14$，$2+10+6=18$，$3+2+15=20$ ✓</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 变式 1A-1 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 1A-1</span> 含 0 元素且 $u_{11}\neq 1$（练防漏除 $u_{11}$）</div>
+          <div class="math-scroll">
+            $$\begin{pmatrix} 2 & 0 & 1 \\ 4 & 1 & 3 \\ 0 & 2 & 5 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 3 \\ 8 \\ 7 \end{pmatrix}$$
+          </div>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <ul>
+                <li>$u_{11}=2,\; u_{12}=0,\; u_{13}=1$</li>
+                <li>$l_{21}=4/2=2,\; l_{31}=0/2=0$</li>
+                <li>$u_{22}=1-2\times 0=1,\; u_{23}=3-2\times 1=1$</li>
+                <li>$l_{32}=(2-0\times 0)/1=2$</li>
+                <li>$u_{33}=5-0\times 1-2\times 1=3$</li>
+              </ul>
+              <p>$Ly=b \Rightarrow y_1=3,\; y_2=8-2(3)=2,\; y_3=7-2(2)=3$。</p>
+              <p>$Ux=y \Rightarrow x_3=3/3=1,\; x_2=2-1(1)=1,\; x_1=(3-1(1))/2=1$。</p>
+              <p><strong>结论</strong>：$x = (1,\; 1,\; 1)^T$ ✓</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 变式 1A-2 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 1A-2</span> 含负数与分数消元（练计算器防符号错）</div>
+          <div class="math-scroll">
+            $$\begin{pmatrix} 2 & -1 & 1 \\ 4 & 1 & -1 \\ -2 & 3 & 2 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \\ 5 \end{pmatrix}$$
+          </div>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <ul>
+                <li>$u_{11}=2,\; u_{12}=-1,\; u_{13}=1$</li>
+                <li>$l_{21}=4/2=2,\; l_{31}=(-2)/2=-1$</li>
+                <li>$u_{22}=1-2(-1)=3,\; u_{23}=-1-2(1)=-3$</li>
+                <li>$l_{32}=[3-(-1)(-1)]/3 = (3-1)/3 = 2/3$</li>
+                <li>$u_{33}=2-(-1)(1)-\frac{2}{3}(-3)=2+1+2=5$</li>
+              </ul>
+              <p>$Ly=b \Rightarrow y_1=1,\; y_2=2-2(1)=0,\; y_3=5-(-1)(1)-\frac{2}{3}(0)=6$。</p>
+              <p>$Ux=y \Rightarrow x_3=\frac{6}{5},\; x_2=\frac{0-(-3)(6/5)}{3}=\frac{6}{5},\; x_1=\frac{1-(-1)(6/5)-1(6/5)}{2}=\frac{1}{2}$。</p>
+              <p><strong>结论</strong>：$x = \left(\frac{1}{2},\; \frac{6}{5},\; \frac{6}{5}\right)^T$ ✓</p>
+            </div>
+          </details>
+        </div>
+
+        <h3 class="sub">1.2 三对角方程组追赶法（双约定预警！） <span class="a4-badge">✓ 已上 A4 纸 · 正面③</span></h3>
+        <div class="box box-red">
+          <div class="box-head">⚠️ 必看：作业约定 B vs PPT 约定 A（千万看清题目要求！）</div>
+          <p>三对角矩阵有下副对角 $a_i$、主对角 $b_i$、上副对角 $c_i$。<strong>题目只要写了“$L$ 为单位下二对角矩阵，$U$ 为上二对角矩阵”，必须用约定 B（也是 Doolittle 特例）！</strong></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="box box-blue" style="margin:0;">
+            <div class="box-head">主用：约定 B（作业式：$L$ 对角线为 1）</div>
+            <div class="math-scroll" style="font-size:13px;">
+              $$L=\begin{pmatrix}1&&\\l_2&1&\\&\ddots&\ddots\end{pmatrix},\; U=\begin{pmatrix}u_1&c_1&\\&u_2&\ddots\\&&u_n\end{pmatrix}$$
+            </div>
+            <ol style="font-size:13.2px; padding-left:18px;">
+              <li>$u_1 = b_1$；从 $i=2$ 到 $n$：$l_i = a_i / u_{i-1}$，$\; u_i = b_i - l_i c_{i-1}$</li>
+              <li><strong>追（$Ly=f$）</strong>：$y_1 = f_1$；$\; y_i = f_i - l_i y_{i-1}$</li>
+              <li><strong>赶（$Ux=y$）</strong>：$x_n = y_n / u_n$；$\; x_i = (y_i - c_i x_{i+1}) / u_i$</li>
+            </ol>
+          </div>
+          <div class="box box-amber" style="margin:0;">
+            <div class="box-head">对照：约定 A（PPT 式：$U$ 对角线为 1）</div>
+            <div class="math-scroll" style="font-size:13px;">
+              $$L=\begin{pmatrix}\alpha_1&&\\a_2&\alpha_2&\\&\ddots&\ddots\end{pmatrix},\; U=\begin{pmatrix}1&\beta_1&\\&1&\ddots\\&&1\end{pmatrix}$$
+            </div>
+            <ol style="font-size:13.2px; padding-left:18px;">
+              <li>$\alpha_1=b_1,\;\beta_1=c_1/\alpha_1$；$\alpha_i=b_i-a_i\beta_{i-1},\;\beta_i=c_i/\alpha_i$</li>
+              <li><strong>追（$Ly=f$）</strong>：$y_1 = f_1/\alpha_1$；$\; y_i = (f_i - a_i y_{i-1})/\alpha_i$</li>
+              <li><strong>赶（$Ux=y$）</strong>：$x_n = y_n$；$\; x_i = y_i - \beta_i x_{i+1}$</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 原型题 1B -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge">上课图 1 原型</span> 均匀细杆稳态温度方程组（追赶法 + 写出 LU）</div>
+          <p>两端温度 $T_0=1, T_4=1$，内部节点满足 $\begin{cases} 2T_1 - T_2 = 1 \\ -T_1 + 2T_2 - T_3 = 0 \\ -T_2 + 2T_3 = 1 \end{cases}$。要求用追赶法求解，并写出 LU 分解（<strong>$L$ 为单位下二对角矩阵，$U$ 为上二对角矩阵</strong>）。</p>
+          <details class="sol">
+            <summary>查看逐步验算（采用作业约定 B）</summary>
+            <div class="sol-body">
+              <p>读出系数：$b=(2,2,2)$，$a=(-, -1, -1)$，$c=(-1, -1, -)$，$f=(1,0,1)$。</p>
+              <p><strong>第 1 步：分解 $L, U$</strong></p>
+              <ul>
+                <li>$u_1 = 2$</li>
+                <li>$l_2 = a_2/u_1 = -1/2$，$\quad u_2 = b_2 - l_2 c_1 = 2 - (-\tfrac{1}{2})(-1) = \tfrac{3}{2}$</li>
+                <li>$l_3 = a_3/u_2 = -1/(3/2) = -2/3$，$\quad u_3 = b_3 - l_3 c_2 = 2 - (-\tfrac{2}{3})(-1) = \tfrac{4}{3}$</li>
+              </ul>
+              <div class="math-scroll">
+                $$L = \begin{pmatrix} 1 & 0 & 0 \\ -\frac{1}{2} & 1 & 0 \\ 0 & -\frac{2}{3} & 1 \end{pmatrix}, \qquad U = \begin{pmatrix} 2 & -1 & 0 \\ 0 & \frac{3}{2} & -1 \\ 0 & 0 & \frac{4}{3} \end{pmatrix}$$
+              </div>
+              <p><strong>第 2 步：追（解 $Ly=f$）</strong>：$y_1 = 1$；$y_2 = 0 - (-\tfrac{1}{2})(1) = \tfrac{1}{2}$；$y_3 = 1 - (-\tfrac{2}{3})(\tfrac{1}{2}) = \tfrac{4}{3}$。</p>
+              <p><strong>第 3 步：赶（解 $Ux=y$）</strong>：$T_3 = \tfrac{4/3}{4/3} = 1$；$T_2 = \tfrac{1/2 - (-1)(1)}{3/2} = 1$；$T_1 = \tfrac{1 - (-1)(1)}{2} = 1$。</p>
+              <p><strong>结论</strong>：各内部节点温度 $T_1 = T_2 = T_3 = 1$（物理直觉：两端都是 1 且无内热源，整根杆恒温 1，完美吻合！）✓</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 变式 1B-1 & 1B-2 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 1B-1</span> 非对称三对角方程组（约定 B）</div>
+          <div class="math-scroll">
+            $$\begin{cases} 3T_1 - T_2 = 5 \\ -T_1 + 4T_2 - T_3 = 6 \\ -2T_2 + 3T_3 = 7 \end{cases}$$
+          </div>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <p>$b=(3,4,3),\; a=(-,-1,-2),\; c=(-1,-1,-),\; f=(5,6,7)$。</p>
+              <ul>
+                <li>$u_1=3$；$l_2=-\tfrac{1}{3},\; u_2=4-(-\tfrac{1}{3})(-1)=\tfrac{11}{3}$；$l_3=\tfrac{-2}{11/3}=-\tfrac{6}{11},\; u_3=3-(-\tfrac{6}{11})(-1)=\tfrac{27}{11}$。</li>
+                <li>追：$y_1=5,\; y_2=6-(-\tfrac{1}{3})(5)=\tfrac{23}{3},\; y_3=7-(-\tfrac{6}{11})(\tfrac{23}{3})=\tfrac{123}{11}$。</li>
+                <li>赶：$T_3=\tfrac{123/11}{27/11}=\tfrac{41}{9}$；$T_2=\tfrac{23/3+41/9}{11/3}=\tfrac{10}{3}$；$T_1=\tfrac{5+10/3}{3}=\tfrac{25}{9}$。</li>
+              </ul>
+              <p><strong>结论</strong>：$T = \left(\tfrac{25}{9},\; \tfrac{10}{3},\; \tfrac{41}{9}\right)^T$ ✓</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 1B-2</span> 4 阶对称三对角（练多一步递推不出错）</div>
+          <p>$b=(4,4,4,4),\; a=(-,-1,-1,-1),\; c=(-1,-1,-1,-),\; f=(3,2,2,3)^T$，用约定 B 求 $l, u, y, x$。</p>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <ul>
+                <li>$u_1=4,\; l_2=-\tfrac{1}{4},\; u_2=\tfrac{15}{4},\; l_3=-\tfrac{4}{15},\; u_3=\tfrac{56}{15},\; l_4=-\tfrac{15}{56},\; u_4=\tfrac{209}{56}$。</li>
+                <li>追：$y_1=3,\; y_2=\tfrac{11}{4},\; y_3=\tfrac{41}{15},\; y_4=\tfrac{209}{56}$。</li>
+                <li>赶：$x_4=x_3=x_2=x_1=1$ ✓</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="mod-nav">
+          <a href="#m0">← 上一模块：线代急救</a>
+          <a href="#m2">下一模块：误差 · 范数 · 条件数 →</a>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           MODULE 2 · 第 1 章误差 + 第 5 章范数、条件数与列主元
+           ======================================================== -->
+      <section class="module" id="m2">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">
+              <span class="day-pill">Day 1 · 40 分钟</span>
+              <span class="score-pill">填空高频 + 简答必考（~15–20 分）</span>
+            </div>
+            <h2 class="module-title">模块 2 · 第 1 章误差 + 范数 · 条件数 · 列主元</h2>
+          </div>
+          <label class="done-toggle"><input type="checkbox" data-mod="m2" /> 标记已完成</label>
+        </div>
+
+        <h3 class="sub">2.1 第 1 章：4 类误差来源（手写重点纸第 1 行！） <span class="a4-badge">✓ 已上 A4 纸 · 正面②</span></h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>误差名称</th><th>产生原因（考场填空关键词）</th><th>典型例子</th></tr></thead>
+            <tbody>
+              <tr><td><strong>模型误差</strong></td><td><mark class="hl">数学模型与实际问题</mark>之间因抽象简化产生的误差</td><td>忽略空气阻力</td></tr>
+              <tr><td><strong>观测误差</strong></td><td>初始参数/测量数据不准确带来的误差</td><td>测量尺读数偏差</td></tr>
+              <tr><td><strong>截断误差（方法误差）</strong></td><td><mark class="hl">用近似数学方法代替精确方法</mark>（如泰勒展开截断有限项）</td><td>用 $1+x$ 近似 $e^x$、欧拉法</td></tr>
+              <tr><td><strong>舍入误差</strong></td><td>计算机<mark class="hl">字长有限</mark>，对小数四舍五入截断造成的误差</td><td>用 $3.1416$ 代替 $\pi$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="soft-text">注：手写重点纸（<code>9842a561...jpg</code>）写的就是「<strong>方法误差，截断误差</strong>」——记住两者在数值分析里是<mark class="hl">同一个概念</mark>！</p>
+
+        <h3 class="sub">2.2 向量范数与矩阵范数（录音明确填空必考！） <span class="a4-badge">✓ 已上 A4 纸 · 正面②</span></h3>
+        <div class="box box-blue">
+          <div class="box-head">三大公理（向量范数满足前 3 条，矩阵范数多第 4 条相容性）</div>
+          <ol style="font-size:14px;">
+            <li><strong>正定性</strong>：$\|x\|\ge 0$，且 $\|x\|=0 \iff x=0$；</li>
+            <li><strong>齐次性</strong>：$\|\alpha x\| = |\alpha|\,\|x\|$；</li>
+            <li><strong>三角不等式</strong>：$\|x+y\| \le \|x\| + \|y\|$；</li>
+            <li><strong>相容性（仅矩阵范数）</strong>：$\|AB\| \le \|A\|\,\|B\|$（或 $\|Ax\| \le \|A\|\,\|x\|$）。</li>
+          </ol>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>范数名称</th><th>向量 $x$</th><th>矩阵 $A=(a_{ij})$</th><th>速记口诀</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1-范数</strong></td><td>$\|x\|_1 = \sum |x_i|$</td><td>$\|A\|_1 = \max_j \sum_i |a_{ij}|$</td><td>向量绝对值和；<mark class="hl">矩阵最大列和</mark></td></tr>
+              <tr><td><strong>$\infty$-范数</strong></td><td>$\|x\|_\infty = \max_i |x_i|$</td><td>$\|A\|_\infty = \max_i \sum_j |a_{ij}|$</td><td>向量最大绝对值；<mark class="hl">矩阵最大行和</mark></td></tr>
+              <tr><td><strong>2-范数</strong></td><td>$\|x\|_2 = \sqrt{\sum x_i^2}$</td><td>$\|A\|_2 = \sqrt{\rho(A^T A)}$</td><td>欧氏长度；矩阵谱范数（常留根号）</td></tr>
+              <tr><td><strong>F-范数</strong></td><td>—</td><td>$\|A\|_F = \sqrt{\sum\sum a_{ij}^2}$</td><td>所有元素平方和开根号</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-purple">
+          <div class="box-head">🎧 录音 07:40 老师原话提示</div>
+          <p>遇到矩阵 2-范数或 F-范数开不尽根号时，<strong>直接保留根号形式（如 $\sqrt{30}$）或写计算器小数（如 $5.4772$）都算对</strong>！填空题优先写最简根号，既准又快。</p>
+        </div>
+
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge">速练 2A</span> 求向量 $x=(1,-2,2)^T$ 及矩阵 $A=\begin{pmatrix}1&-2\\3&4\end{pmatrix}$ 的各常用范数</div>
+          <details class="sol">
+            <summary>查看 Python 验算</summary>
+            <div class="sol-body">
+              <ul>
+                <li>向量：$\|x\|_1 = 1+2+2 = 5$；$\|x\|_2 = \sqrt{1+4+4} = 3$；$\|x\|_\infty = 2$。</li>
+                <li>矩阵列和：列 1 $=1+3=4$，列 2 $=2+4=6 \implies \|A\|_1 = 6$。</li>
+                <li>矩阵行和：行 1 $=1+2=3$，行 2 $=3+4=7 \implies \|A\|_\infty = 7$。</li>
+                <li>F-范数：$\|A\|_F = \sqrt{1+4+9+16} = \sqrt{30} \approx 5.4772$。</li>
+                <li>2-范数：$A^TA = \begin{pmatrix}10&10\\10&20\end{pmatrix}$，特征值 $\lambda_{\max} = \frac{30+\sqrt{500}}{2} = 15+5\sqrt{5} \approx 26.1803 \implies \|A\|_2 \approx 5.1167$。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <h3 class="sub">2.3 条件数、平方根法与 2 道高频简答 <span class="a4-badge">✓ 已上 A4 纸 · 正面② + 背面⑦</span></h3>
+        <div class="box box-blue">
+          <div class="box-head">条件数定义 &amp; 平方根法适用对象（填空必会）</div>
+          <div class="math-scroll">
+            $$\operatorname{cond}(A) = \|A^{-1}\|\cdot\|A\| \ge 1$$
+          </div>
+          <ul>
+            <li>$\operatorname{cond}(A)$ 接近 $1 \implies$ <mark class="hl">良态</mark>；$\operatorname{cond}(A) \gg 1$（录音约定超过 $10, 100$ 量级）$\implies$ <mark class="hl">病态</mark>。</li>
+            <li><strong>小结论（验算用）</strong>：任何 2 阶非奇异矩阵恒有 $\operatorname{cond}_1(A) = \operatorname{cond}_\infty(A)$。</li>
+            <li><strong>平方根法（Cholesky 分解 $A=LL^T$）</strong>：适用于<mark class="hl">对称正定矩阵</mark>（录音 02:07 点名）。</li>
+          </ul>
+        </div>
+
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">速练 2B</span> 对比良态 $A_1=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ 与病态 $A_2=\begin{pmatrix}1&1\\1&1.01\end{pmatrix}$ 的 $\operatorname{cond}_\infty$</div>
+          <details class="sol">
+            <summary>查看 Python 验算</summary>
+            <div class="sol-body">
+              <ul>
+                <li>$A_1$: $\det=3$, $A_1^{-1}=\frac{1}{3}\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$。$\|A_1\|_\infty=3,\; \|A_1^{-1}\|_\infty=1 \implies \operatorname{cond}_\infty(A_1)=3$（良态）。</li>
+                <li>$A_2$: $\det=0.01$, $A_2^{-1}=100\begin{pmatrix}1.01&-1\\-1&1\end{pmatrix}=\begin{pmatrix}101&-100\\-100&100\end{pmatrix}$。$\|A_2\|_\infty=2.01,\; \|A_2^{-1}\|_\infty=201 \implies \operatorname{cond}_\infty(A_2)=404.01$（明显病态！）。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="box box-amber">
+          <div class="box-head">📝 简答母题 1（图 2 原题）· 列主元高斯消去法思想与改善哪类问题</div>
+          <p><strong>满分答法</strong>：① <strong>基本思想</strong>：在第 $k$ 步消元前，在当前第 $k$ 列主对角线及其下方元素（$|a_{ik}^{(k-1)}|,\, i=k,\dots,n$）中<mark class="hl">选取绝对值最大的元素作为主元</mark>，通过<mark class="hl">交换方程（行）</mark>将其换到主对角位置后再进行消元。<br/>
+          ② <strong>改善的数值难题</strong>：有效避免<mark class="hl">主元为零导致消元无法进行</mark>，以及<mark class="hl">小主元作分母导致乘数过大、舍入误差急剧放大</mark>的问题，显著提高数值稳定性与求解精度。</p>
+        </div>
+
+        <div class="box box-amber">
+          <div class="box-head">📝 简答母题 2（图 2 原题）· 什么是条件数？很大时方程组有何特点？</div>
+          <p><strong>满分答法</strong>：① <strong>定义</strong>：对于非奇异矩阵 $A$，定义其条件数为 $\operatorname{cond}(A) = \|A^{-1}\|\cdot\|A\|$（恒 $\ge 1$），用来<mark class="hl">刻画矩阵的病态程度及解对误差的敏感性</mark>。<br/>
+          ② <strong>条件数很大时的特点</strong>：对应方程组称为<mark class="hl">病态方程组</mark>；系数矩阵 $A$ 或右端项 $b$ 的<mark class="hl">微小扰动（测量误差、舍入误差）会导致解向量 $x$ 产生巨大变化</mark>，此时数值解可能严重失真、不可靠。</p>
+        </div>
+
+        <div class="mod-nav">
+          <a href="#m1">← 上一模块：LU 与追赶法</a>
+          <a href="#m3">下一模块：Jacobi / GS 迭代 →</a>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           MODULE 3 · 第 6 章 Jacobi / Gauss-Seidel 迭代与谱半径
+           ======================================================== -->
+      <section class="module" id="m3">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">
+              <span class="day-pill">Day 1 · 75 分钟</span>
+              <span class="score-pill">计算大题必考 · 12 分</span>
+            </div>
+            <h2 class="module-title">模块 3 · Jacobi 与 Gauss-Seidel 迭代及谱半径</h2>
+          </div>
+          <label class="done-toggle"><input type="checkbox" data-mod="m3" /> 标记已完成</label>
+        </div>
+
+        <h3 class="sub">3.1 矩阵分裂符号红线 &amp; 两大迭代模板 <span class="a4-badge">✓ 已上 A4 纸 · 正面④</span></h3>
+        <div class="box box-red">
+          <div class="box-head">⚠️ 考场头号丢分陷阱：$A = D - L - U$ 中 $L$ 和 $U$ 存的是相反数！</div>
+          <p>把 $A$ 拆成：<strong>$D$</strong> = 主对角元原样保留；<strong>$-L$</strong> = 严格下三角部分（所以 $L$ 里是它的<strong>相反数</strong>！）；<strong>$-U$</strong> = 严格上三角部分（所以 $U$ 里是它的<strong>相反数</strong>！）。比如 $A$ 里副对角是 $-1$，那么 $L$ 和 $U$ 里的元素就是 <strong>$+1$</strong>！</p>
+        </div>
+
+        <div class="box box-blue">
+          <div class="box-head">矩阵形式 &amp; 分量形式 &amp; 判敛定理（全抄 A4 纸正面④）</div>
+          <div class="math-scroll">
+            $$\text{Jacobi: } J = D^{-1}(L+U),\quad x^{(k+1)} = Jx^{(k)} + D^{-1}b$$
+            $$\text{Gauss-Seidel: } G = (D-L)^{-1}U,\quad x^{(k+1)} = Gx^{(k)} + (D-L)^{-1}b$$
+          </div>
+          <ul>
+            <li><strong>分量写法</strong>：把第 $i$ 个方程的 $x_i$ 留在左边移项除以 $a_{ii}$。<strong>Jacobi 右边全写 $(k)$</strong>；<strong>GS 右边排在前面的 $x_j\,(j&lt;i)$ 立即改写 $(k+1)$</strong>，后面的仍写 $(k)$。</li>
+            <li><strong>收敛充要条件</strong>：<mark class="hl">迭代矩阵谱半径 $\rho(B) &lt; 1$</mark>（$\rho(B) = \max_i |\lambda_i|$）。</li>
+            <li><strong>收敛充分条件</strong>：$A$ 为<mark class="hl">严格对角占优矩阵</mark>（每一行 $|a_{ii}| &gt; \sum_{j\neq i}|a_{ij}|$）$\implies$ Jacobi 与 GS <strong>都收敛</strong>。</li>
+            <li><strong>三对角验算神器</strong>：对于三对角矩阵，恒有 <mark class="hl">$\rho(G) = [\rho(J)]^2$</mark>！算完立刻平方核对！</li>
+            <li><strong>比较收敛快慢</strong>：谱半径越小，收敛越快（因为 $\rho(J)&lt;1$ 时必有 $\rho(J)^2 &lt; \rho(J)$，所以 GS 更快）。</li>
+          </ul>
+        </div>
+
+        <div class="box box-purple">
+          <div class="box-head">💡 考场神技：求 $\rho(G)$ 免求逆 $(D-L)^{-1}$！</div>
+          <p>直接算 $\det\!\big(\lambda(D - L) - U\big) = 0$，解出的 $\lambda$ 就是 $G = (D-L)^{-1}U$ 的特征值！<strong>不用求逆、零分数计算，10 秒写出特征方程，满分通吃！</strong></p>
+        </div>
+
+        <!-- 原型题 3 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge">上课图 2 原型</span> 细杆温度三对角方程组（$A$ 主对角为 4，副对角为 $-1$）</div>
+          <div class="math-scroll">
+            $$A = \begin{pmatrix} 4 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 4 \end{pmatrix}$$
+          </div>
+          <p>(1) 写出 Jacobi 与 Gauss-Seidel 分量迭代格式；(2) 判断两种迭代法是否收敛，并求 $\rho(J)$；(3) 求 $\rho(G)$，说明哪种方法收敛更快。</p>
+          <details class="sol">
+            <summary>查看逐步验算（附两种求 $\rho(G)$ 写法）</summary>
+            <div class="sol-body">
+              <p><strong>(1) 分量迭代格式</strong>（记右端项 $b=(b_1,b_2,b_3)^T$）：</p>
+              <div class="grid-2">
+                <div class="mini-card">
+                  <h4>Jacobi（右边全用 $(k)$）</h4>
+                  <div class="math-scroll" style="font-size:13.2px;">
+                    $$\begin{cases} x_1^{(k+1)} = \frac{1}{4}(b_1 + x_2^{(k)}) \\ x_2^{(k+1)} = \frac{1}{4}(b_2 + x_1^{(k)} + x_3^{(k)}) \\ x_3^{(k+1)} = \frac{1}{4}(b_3 + x_2^{(k)}) \end{cases}$$
+                  </div>
+                </div>
+                <div class="mini-card">
+                  <h4>Gauss-Seidel（前面用 $(k+1)$）</h4>
+                  <div class="math-scroll" style="font-size:13.2px;">
+                    $$\begin{cases} x_1^{(k+1)} = \frac{1}{4}(b_1 + x_2^{(k)}) \\ x_2^{(k+1)} = \frac{1}{4}(b_2 + x_1^{(k+1)} + x_3^{(k)}) \\ x_3^{(k+1)} = \frac{1}{4}(b_3 + x_2^{(k+1)}) \end{cases}$$
+                  </div>
+                </div>
+              </div>
+              <p><strong>(2) 收敛性与 $\rho(J)$</strong>：</p>
+              <p>先看严格对角占优：第 1 行 $|4|&gt;|-1|$，第 2 行 $|4|&gt;|-1|+|-1|=2$，第 3 行 $|4|&gt;|-1|$，因此 <strong>$A$ 严格对角占优，Jacobi 与 GS 均收敛</strong>。</p>
+              <p>矩阵分裂：$D=\operatorname{diag}(4,4,4)$，$L=\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}$，$U=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$。</p>
+              <div class="math-scroll">
+                $$J = D^{-1}(L+U) = \begin{pmatrix} 0 & \frac{1}{4} & 0 \\ \frac{1}{4} & 0 & \frac{1}{4} \\ 0 & \frac{1}{4} & 0 \end{pmatrix}$$
+                $$\det(\lambda I - J) = \lambda\!\left(\lambda^2 - \frac{1}{16}\right) - \left(-\frac{1}{4}\right)\!\left(-\frac{1}{4}\lambda\right) = \lambda\!\left(\lambda^2 - \frac{1}{8}\right) = 0$$
+              </div>
+              <p>特征值为 $\lambda_1 = 0,\; \lambda_{2,3} = \pm\dfrac{\sqrt{2}}{4}$，故 <mark class="hl">$\rho(J) = \dfrac{\sqrt{2}}{4} \approx 0.35355 &lt; 1$</mark>。</p>
+              <p><strong>(3) 求 $\rho(G)$ 与比较快慢</strong>：</p>
+              <p><em>推荐免求逆法</em>：解 $\det\!\big(\lambda(D-L)-U\big) = 0$：</p>
+              <div class="math-scroll">
+                $$\det\begin{pmatrix} 4\lambda & -1 & 0 \\ -\lambda & 4\lambda & -1 \\ 0 & -\lambda & 4\lambda \end{pmatrix} = 4\lambda(16\lambda^2 - \lambda) - 4\lambda^2 = 64\lambda^3 - 8\lambda^2 = 8\lambda^2(8\lambda - 1) = 0$$
+              </div>
+              <p><em>核对直接矩阵法</em>：$G=(D-L)^{-1}U = \begin{pmatrix} 0 & 1/4 & 0 \\ 0 & 1/16 & 1/4 \\ 0 & 1/64 & 1/16 \end{pmatrix}$，特征值同样是 $0, 0, \dfrac{1}{8}$。</p>
+              <p>故 <mark class="hl">$\rho(G) = \dfrac{1}{8} = 0.125$</mark>（验算：$\rho(J)^2 = (\sqrt{2}/4)^2 = 2/16 = 1/8$ ✓）。</p>
+              <p><strong>结论</strong>：因为 $\rho(G) = 0.125 &lt; \rho(J) \approx 0.35355 &lt; 1$，所以 <strong>Gauss-Seidel 迭代法收敛更快</strong>（渐近收敛速度约为 Jacobi 的 2 倍）。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 变式 3-1 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 3-1</span> 换对角元 $A = \begin{pmatrix} 5 & -1 & 0 \\ -1 & 5 & -1 \\ 0 & -1 & 5 \end{pmatrix}$，求 $\rho(J), \rho(G)$</div>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <p>$A$ 严格对角占优，两法均收敛。</p>
+              <p>由 $\det(\lambda I - J) = \lambda(\lambda^2 - \frac{2}{25}) = 0$ 得 $\rho(J) = \dfrac{\sqrt{2}}{5} \approx 0.28284$。</p>
+              <p>由 $\det(\lambda(D-L)-U) = 125\lambda^3 - 10\lambda^2 = 5\lambda^2(25\lambda - 2) = 0$ 得 $\rho(G) = \dfrac{2}{25} = 0.08000$（恰好等于 $\rho(J)^2$ ✓）。GS 收敛更快。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 变式 3-2 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 3-2</span> 录音提醒“可能让你算 1–2 步”：原型矩阵配 $b=(3,2,3)^T,\; x^{(0)}=(0,0,0)^T$</div>
+          <p>用 Jacobi 与 Gauss-Seidel 各迭代 <strong>2 步</strong>，求 $x^{(1)}, x^{(2)}$（精确解为 $(1,1,1)^T$，正好直观感受谁逼近得快！）。</p>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th>方法</th><th>$k=1$（分数 / 小数）</th><th>$k=2$（分数 / 小数）</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Jacobi</strong></td><td>$(\frac{3}{4},\;\frac{1}{2},\;\frac{3}{4}) = (0.75,\;0.5,\;0.75)$</td><td>$(\frac{7}{8},\;\frac{7}{8},\;\frac{7}{8}) = (0.875,\;0.875,\;0.875)$</td></tr>
+                    <tr><td><strong>GS</strong></td><td>$(\frac{3}{4},\;\frac{11}{16},\;\frac{59}{64}) \approx (0.75,\;0.6875,\;0.92188)$</td><td>$(\frac{59}{64},\;\frac{123}{128},\;\frac{507}{512}) \approx (0.92188,\;0.96094,\;0.99023)$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>算理核对（GS 第 1 步）</strong>：$x_1^{(1)}=\frac{3+0}{4}=0.75$；$x_2^{(1)}=\frac{2+\mathbf{0.75}+0}{4}=0.6875$（立刻代入刚算出的 $0.75$！）；$x_3^{(1)}=\frac{3+\mathbf{0.6875}}{4}=0.921875$。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="mod-nav">
+          <a href="#m2">← 上一模块：误差 · 范数 · 条件数</a>
+          <a href="#m4">下一模块：二分 · 牛顿 · 双点弦截法 →</a>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           MODULE 4 · 第 7 章 二分法 + 牛顿法 + 双点弦截法
+           ======================================================== -->
+      <section class="module" id="m4">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">
+              <span class="day-pill">Day 2 · 75 分钟</span>
+              <span class="score-pill">计算大题必考 1–2 道 · 12–24 分</span>
+            </div>
+            <h2 class="module-title">模块 4 · 二分法 · 牛顿法 · 双点弦截法（含不动点）</h2>
+          </div>
+          <label class="done-toggle"><input type="checkbox" data-mod="m4" /> 标记已完成</label>
+        </div>
+
+        <h3 class="sub">4.1 四大求根公式与收敛阶对照 <span class="a4-badge back">✓ 已上 A4 纸 · 背面⑤</span></h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>方法</th><th>核心递推 / 误差界公式</th><th>初值 / 需算导数？</th><th>单根收敛阶</th></tr></thead>
+            <tbody>
+              <tr><td><strong>二分法</strong></td><td>$x_k = \frac{a_k+b_k}{2}$；$|x^*-x_k| \le \frac{b_k-a_k}{2} = \frac{b-a}{2^{k+1}}$</td><td>有根区间 $[a,b]$ / 否</td><td>线性（每步误差减半）</td></tr>
+              <tr><td><strong>不动点迭代</strong></td><td>$x_{k+1} = \phi(x_k)$；局部收敛：$|\phi'(x^*)| &lt; 1$</td><td>1 个初值 / 判敛需 $\phi'$</td><td>$\phi'(x^*)\neq 0$ 为 1 阶；$=0$ 至少 2 阶</td></tr>
+              <tr><td><strong>牛顿法</strong></td><td>$x_{k+1} = x_k - \dfrac{f(x_k)}{f'(x_k)}$</td><td>1 个初值 / <mark class="hl">需要 $f'$</mark></td><td><mark class="hl">2 阶（平方收敛）</mark>；重根退化为 1 阶</td></tr>
+              <tr><td><strong>双点弦截法</strong></td><td>$x_{k+1} = x_k - \dfrac{f(x_k)}{f(x_k)-f(x_{k-1})}(x_k - x_{k-1})$</td><td><mark class="hl">2 个初值 / 不需要 $f'$</mark></td><td><mark class="hl">$\frac{1+\sqrt{5}}{2} \approx 1.618$ 阶</mark></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-purple">
+          <div class="box-head">🧮 科学计算器神操作（牛顿法 30 秒按完零抄错！）</div>
+          <p>以 $V^3 - 2V - 5 = 0,\; V_0 = 2$ 为例：先输入 <code>2</code> 按 <code>=</code>（把 2 存进 <code>Ans</code>），接着输入：<br/>
+          <code>Ans - (Ans^3 - 2*Ans - 5) / (3*Ans^2 - 2)</code><br/>
+          每按一次 <code>=</code> 就是下一步牛顿迭代：第 1 下直接出 <code>2.1</code>，第 2 下直接出 <code>2.094568121</code>！考试写草稿时<strong>中间保留至少 6–7 位，最后按题干要求四舍五入保留 5 位小数</strong>。</p>
+        </div>
+
+        <div class="box box-red">
+          <div class="box-head">⚠️ 考场防坑：二分法误差界 $2^k$ 还是 $2^{k+1}$？</div>
+          <p>看你怎么报近似值！<br/>
+          • <strong>用区间 $[a_n, b_n]$ 的任意端点或“缩小到区间 $[2, 2.25]$”时</strong>，区间长度是 $\frac{b-a}{2^n}=0.25$，此时若取该新区间<strong>中点</strong>作近似根，最大误差才是 $\frac{b_n-a_n}{2} = \frac{b-a}{2^{n+1}} = 0.125$！<br/>
+          • <strong>考试最稳写法</strong>：把<strong>区间长度 $0.25$</strong> 和<strong>取中点误差界 $|x^*-x_{\text{mid}}| \le 0.125$</strong> 都写清楚，不管阅卷按哪个口径都稳拿满分！</p>
+        </div>
+
+        <!-- 原型题 4A -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge">上课图 1 原型 A</span> 立方体容器 $f(V) = V^3 - 2V - 5 = 0$（区间 $[2,3]$）</div>
+          <p>(1) 二分法做 2 次二分，给出根所在区间和误差界；(2) 初值 $V_0=2$，牛顿法迭代 2 次，求 $V_1, V_2$（保留 5 位小数）；(3) 说明收敛阶与快于二分法的原因。</p>
+          <details class="sol">
+            <summary>查看逐步验算（Python 精确分数核验）</summary>
+            <div class="sol-body">
+              <p><strong>(1) 二分 2 次</strong>：先判号 $f(2) = 8-4-5 = -1 &lt; 0$，$f(3) = 27-6-5 = 16 &gt; 0$。</p>
+              <ul>
+                <li><strong>第 1 次二分</strong>：中点 $2.5$，$f(2.5)=15.625-5-5=5.625 &gt; 0$，与 $f(2)$ 异号 $\implies$ 新区间 $[2,\; 2.5]$（长 $0.5$，取中点误差界 $\le 0.25$）。</li>
+                <li><strong>第 2 次二分</strong>：中点 $2.25$，$f(2.25)=11.390625-4.5-5=1.890625 &gt; 0$，与 $f(2)$ 异号 $\implies$ 根所在区间 <mark class="hl">$[2,\; 2.25]$</mark>（区间长度 $0.25$；若取区间中点 $2.125$ 作近似根，误差界 <mark class="hl">$|V^*-2.125| \le \frac{2.25-2}{2} = 0.125$</mark>）。</li>
+              </ul>
+              <p><strong>(2) 牛顿法 2 次</strong>：$f'(V) = 3V^2 - 2$，迭代式 $V_{k+1} = V_k - \dfrac{V_k^3 - 2V_k - 5}{3V_k^2 - 2}$。</p>
+              <ul>
+                <li>$V_0 = 2$：$f(2) = -1$，$f'(2) = 10$ $\implies V_1 = 2 - \dfrac{-1}{10} = \dfrac{21}{10} = \mathbf{2.10000}$。</li>
+                <li>$V_1 = 2.1$：$f(2.1) = 9.261 - 4.2 - 5 = 0.061$，$f'(2.1) = 3(4.41) - 2 = 11.23$ $\implies V_2 = 2.1 - \dfrac{0.061}{11.23} \approx 2.0945681 \approx \mathbf{2.09457}$。</li>
+              </ul>
+              <p><strong>(3) 简答</strong>：见下方「简答母题 3」满分模板。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 原型题 4B -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge">上课图 1 原型 B</span> 机械零件 $f(l) = l^3 - 2l - 5 = 0$，初值 $l_0=2,\; l_1=3$（双点弦截法）</div>
+          <p>(1) 写出双点弦截法迭代公式；(2) 计算 $l_2$（保留 5 位小数）；(3) 说明弦截法与牛顿法的两点主要区别。</p>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <p><strong>(1) 公式</strong>：$l_{k+1} = l_k - \dfrac{f(l_k)}{f(l_k) - f(l_{k-1})}(l_k - l_{k-1})$（或等价写为 $\dfrac{l_{k-1}f(l_k)-l_k f(l_{k-1})}{f(l_k)-f(l_{k-1})}$）。</p>
+              <p><strong>(2) 计算 $l_2$</strong>：$f(2) = -1$，$f(3) = 16$，代入得：</p>
+              <div class="math-scroll">
+                $$l_2 = 3 - \frac{16}{16 - (-1)}(3 - 2) = 3 - \frac{16}{17} = \frac{35}{17} \approx 2.0588235 \approx \mathbf{2.05882}$$
+              </div>
+              <p><strong>(3) 两点区别</strong>：见下方「简答母题 4」满分模板。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 变式题 4-1, 4-2, 4-3 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 4-1 · PPT 例 7</span> 超越方程 $xe^x - 1 = 0$，初值 $x_0=0.5$，牛顿法求 $x_1,x_2,x_3$</div>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <p>$f(x)=xe^x-1$，$f'(x)=(x+1)e^x$，故 $x_{k+1} = x_k - \dfrac{x_k e^{x_k}-1}{(x_k+1)e^{x_k}}$。</p>
+              <ul>
+                <li>$x_1 = 0.5 - \dfrac{-0.1756394}{2.4730819} \approx 0.5710204 \approx \mathbf{0.57102}$</li>
+                <li>$x_2 \approx 0.5671556 \approx \mathbf{0.56716}$</li>
+                <li>$x_3 \approx 0.5671433 \approx \mathbf{0.56714}$</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 4-2 · PPT 例 2</span> $x^3 - x - 1 = 0$ 在 $[1, 1.5]$ 二分 2 次 + 精度 $\varepsilon = 0.005$ 至少二分几次？</div>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <p>$f(1)=-1&lt;0,\; f(1.5)=0.875&gt;0$。</p>
+              <ul>
+                <li>第 1 次：中点 $1.25$，$f(1.25)=-0.29688&lt;0 \implies [1.25, 1.5]$。</li>
+                <li>第 2 次：中点 $1.375$，$f(1.375)=0.22461&gt;0 \implies [1.25, 1.375]$（中点误差界 $0.0625$）。</li>
+                <li>次数反推：令 $\dfrac{1.5-1}{2^{k+1}} &lt; 0.005 \iff 2^{k+1} &gt; 100 \implies k+1 \ge 7 \implies k \ge 6$（即做 6 次二分取第 7 个中点，误差界 $0.5/128 \approx 0.00391 &lt; 0.005$）。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 4-3</span> 双点弦截法解 $x^3 - x - 1 = 0$（$x_0=1, x_1=1.5$），求 $x_2, x_3$</div>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <p>$f(1)=-1,\; f(1.5)=0.875$。</p>
+              <ul>
+                <li>$x_2 = 1.5 - \dfrac{0.875}{0.875-(-1)}(1.5-1) \approx 1.2666667 \approx \mathbf{1.26667}$</li>
+                <li>$f(x_2) \approx -0.234370$，$x_3 = 1.2666667 - \dfrac{-0.234370}{-0.234370-0.875}(1.2666667-1.5) \approx 1.3159617 \approx \mathbf{1.31596}$</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="box box-amber">
+          <div class="box-head">📝 简答母题 3（图 1 原题）· 牛顿法单根收敛阶与快于二分法的原因</div>
+          <p><strong>满分答法</strong>：牛顿法在单根附近具有<mark class="hl">二阶收敛（平方收敛）</mark>，即误差满足 $|e_{k+1}| \approx C|e_k|^2$，每迭代一次有效数字约翻倍；而二分法仅利用函数值符号信息，每次将区间减半，属于<mark class="hl">线性收敛</mark>（误差每步只缩小为原来的 $\frac{1}{2}$）。因此牛顿法在单根附近收敛速度远快于二分法。</p>
+        </div>
+
+        <div class="box box-amber">
+          <div class="box-head">📝 简答母题 4（图 1 原题）· 弦截法与牛顿法的两点主要区别</div>
+          <p><strong>满分答法</strong>：① <strong>导数计算与初值个数</strong>：牛顿法每步需计算导数 $f'(x_k)$，只需 <mark class="hl">1 个初值</mark>；双点弦截法用差商近似导数，<mark class="hl">不需计算导数</mark>，但需要 <mark class="hl">2 个初值</mark>。<br/>
+          ② <strong>收敛阶不同</strong>：牛顿法在单根附近为 <mark class="hl">2 阶（平方）收敛</mark>；双点弦截法为超线性收敛，收敛阶为 <mark class="hl">$\frac{1+\sqrt{5}}{2} \approx 1.618$</mark>，略慢于牛顿法（但每步计算量更小）。</p>
+        </div>
+
+        <div class="mod-nav">
+          <a href="#m3">← 上一模块：Jacobi / GS 迭代</a>
+          <a href="#m5">下一模块：改进欧拉与 R-K 法 →</a>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           MODULE 5 · 第 9 章 改进欧拉法与三阶/四阶 R-K 法
+           ======================================================== -->
+      <section class="module" id="m5">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">
+              <span class="day-pill">Day 2 · 75 分钟</span>
+              <span class="score-pill">计算大题必考 · 12 分 + 简答</span>
+            </div>
+            <h2 class="module-title">模块 5 · 改进欧拉法与经典三阶 / 四阶 R-K 法</h2>
+          </div>
+          <label class="done-toggle"><input type="checkbox" data-mod="m5" /> 标记已完成</label>
+        </div>
+
+        <p class="soft-text">录音 18:36–28:32 明确敲定：批卷<strong>统一按课本常用公式给答案</strong>（手写重点纸也在 R-K 旁标注了“常用”）。所有公式一字不差已印在 A4 纸背面⑥。</p>
+
+        <h3 class="sub">5.1 三大核心公式模板（零跳跃填表法） <span class="a4-badge back">✓ 已上 A4 纸 · 背面⑥</span></h3>
+        <div class="box box-blue">
+          <div class="box-head">① 改进欧拉公式（预测-校正 &amp; 平均斜率完全等价，任选一种写！）</div>
+          <div class="math-scroll">
+            $$\text{预测-校正：}\;\begin{cases} \bar{y}_{n+1} = y_n + h\,f(x_n, y_n) \\ y_{n+1} = y_n + \dfrac{h}{2}\big[f(x_n, y_n) + f(x_{n+1}, \bar{y}_{n+1})\big] \end{cases} \iff \text{平均式：}\;\begin{cases} y_p = y_n + h\,f(x_n, y_n) \\ y_c = y_n + h\,f(x_{n+1}, y_p) \\ y_{n+1} = \dfrac{1}{2}(y_p + y_c) \end{cases}$$
+          </div>
+          <p style="font-size:13.2px; margin:4px 0 0;">局部截断误差 $O(h^3)$，精度阶数 = <strong>2 阶</strong>（向前/向后欧拉为 $O(h^2)$、1 阶）。</p>
+        </div>
+
+        <div class="box box-blue">
+          <div class="box-head">② 经典四阶显式 R-K 公式（PPT 式 3.13，批卷唯一标准！）</div>
+          <div class="math-scroll">
+            $$\begin{cases} K_1 = f(x_n,\; y_n) \\ K_2 = f\!\left(x_n + \dfrac{h}{2},\; y_n + \dfrac{h}{2}K_1\right) \\ K_3 = f\!\left(x_n + \dfrac{h}{2},\; y_n + \dfrac{h}{2}K_2\right) \\ K_4 = f(x_n + h,\; y_n + h K_3) \\ y_{n+1} = y_n + \dfrac{h}{6}(K_1 + 2K_2 + 2K_3 + K_4) \end{cases}$$
+          </div>
+          <p style="font-size:13.2px; margin:4px 0 0;">局部截断误差 $O(h^5)$，精度阶数 = <strong>4 阶</strong>。<strong>附：常用库塔三阶公式</strong>（防考冷门）：$K_1=f(x_n,y_n)$，$K_2=f(x_n+\frac{h}{2}, y_n+\frac{h}{2}K_1)$，$K_3=f(x_n+h, y_n-hK_1+2hK_2)$，$y_{n+1}=y_n+\frac{h}{6}(K_1+4K_2+K_3)$（误差 $O(h^4)$，3 阶）。</p>
+        </div>
+
+        <div class="box box-red">
+          <div class="box-head">⚠️ 考场最易算错的 3 个细节</div>
+          <ul>
+            <li><strong>$K_2, K_3$ 里的 $y$ 增量是 $\frac{h}{2}K_1$ 和 $\frac{h}{2}K_2$</strong>，千万别漏乘 $\frac{h}{2}$ 或直接写 $y_n + K_1$！</li>
+            <li><strong>算 $K_4$ 时自变量是 $x_n + h$</strong>（不是 $x_n + \frac{h}{2}$），因变量是 $y_n + hK_3$（没有 $\frac{1}{2}$！）。</li>
+            <li><strong>改进欧拉算第 2 步 $N_2$ 时</strong>，$t_1 = 0.1$，右端 $f(t_1, N_1)$ 别忘记加上 $t_1$ 项！</li>
+          </ul>
+        </div>
+
+        <!-- 原型题 5 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge">上课图 3 原型</span> 微生物种群 $\dfrac{dN}{dt} = t + N,\; N(0) = 1,\; h = 0.1$</div>
+          <p>(1) 采用改进欧拉法（预测-校正格式）计算 $N_1, N_2$；(2) 采用经典四阶龙格-库塔法计算 $N_1$。</p>
+          <details class="sol">
+            <summary>查看逐步验算（含与精确解 $N(t)=2e^t-t-1$ 对比）</summary>
+            <div class="sol-body">
+              <p>这里 $f(t, N) = t + N$，$t_0=0, N_0=1, h=0.1, \frac{h}{2}=0.05$。</p>
+              <p><strong>(1) 改进欧拉法求 $N_1, N_2$</strong>：</p>
+              <ul>
+                <li><strong>求 $N_1$（$t_0=0 \to t_1=0.1$）</strong>：<br/>
+                  $f(0, 1) = 0 + 1 = 1$<br/>
+                  预测：$\bar{N}_1 = 1 + 0.1 \times 1 = 1.1$<br/>
+                  $f(0.1, 1.1) = 0.1 + 1.1 = 1.2$<br/>
+                  校正：<mark class="hl">$N_1 = 1 + 0.05 \times (1 + 1.2) = \mathbf{1.11}$</mark>（精确值 $1.110342$）
+                </li>
+                <li><strong>求 $N_2$（$t_1=0.1 \to t_2=0.2$）</strong>：<br/>
+                  $f(0.1, 1.11) = 0.1 + 1.11 = 1.21$<br/>
+                  预测：$\bar{N}_2 = 1.11 + 0.1 \times 1.21 = 1.231$<br/>
+                  $f(0.2, 1.231) = 0.2 + 1.231 = 1.431$<br/>
+                  校正：<mark class="hl">$N_2 = 1.11 + 0.05 \times (1.21 + 1.431) = \mathbf{1.24205}$</mark>（精确值 $1.242806$）
+                </li>
+              </ul>
+              <p><strong>(2) 经典四阶 R-K 法求 $N_1$（$t_0=0 \to t_1=0.1$）</strong>：</p>
+              <ul>
+                <li>$K_1 = f(0,\; 1) = 0 + 1 = \mathbf{1}$</li>
+                <li>$K_2 = f(0 + 0.05,\; 1 + 0.05 \times 1) = f(0.05,\; 1.05) = 0.05 + 1.05 = \mathbf{1.1}$</li>
+                <li>$K_3 = f(0 + 0.05,\; 1 + 0.05 \times 1.1) = f(0.05,\; 1.055) = 0.05 + 1.055 = \mathbf{1.105}$</li>
+                <li>$K_4 = f(0 + 0.1,\; 1 + 0.1 \times 1.105) = f(0.1,\; 1.1105) = 0.1 + 1.1105 = \mathbf{1.2105}$</li>
+              </ul>
+              <div class="math-scroll">
+                $$N_1 = 1 + \frac{0.1}{6}(1 + 2\times 1.1 + 2\times 1.105 + 1.2105) = 1 + \frac{0.1}{6}(6.6205) \approx \mathbf{1.110342}$$
+              </div>
+              <p>（精确值 $1.11034184$，小数点后前 6 位完全吻合，震撼体验 4 阶精度！）</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 变式题 5-1 & 5-2 -->
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 5-1 · PPT 例 2/3</span> 含分式 ODE：$y' = y - \dfrac{2x}{y},\; y(0) = 1,\; h = 0.2$</div>
+          <p>分别用改进欧拉法与经典四阶 R-K 法计算 $y_1$（精确解 $y(0.2)=\sqrt{1.4}\approx 1.183216$）。</p>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <p><strong>改进欧拉</strong>：$k_1=1$；$y_p=1+0.2(1)=1.2$；$k_2=1.2-\frac{0.4}{1.2}\approx 0.866667$；$y_1 = 1 + 0.1(1 + 0.866667) \approx \mathbf{1.186667}$。</p>
+              <p><strong>经典四阶 R-K</strong>（$\frac{h}{2}=0.1$）：</p>
+              <ul>
+                <li>$K_1 = f(0, 1) = 1$</li>
+                <li>$K_2 = f(0.1,\; 1.1) = 1.1 - \frac{0.2}{1.1} \approx 0.918182$</li>
+                <li>$K_3 = f(0.1,\; 1 + 0.1\times 0.918182) = f(0.1,\; 1.091818) \approx 0.908637$</li>
+                <li>$K_4 = f(0.2,\; 1 + 0.2\times 0.908637) = f(0.2,\; 1.181727) \approx 0.843240$</li>
+                <li>$y_1 = 1 + \frac{0.2}{6}(1 + 2\times 0.918182 + 2\times 0.908637 + 0.843240) \approx \mathbf{1.183229}$</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="box box-green">
+          <div class="box-head"><span class="prob-badge var">同源变式 5-2</span> 含负系数 + 经典库塔三阶练手：$y' = x - 2y,\; y(0) = 1,\; h = 0.1$</div>
+          <p>分别用改进欧拉法与经典三阶库塔法求 $y_1$（精确解 $\approx 0.823413$）。</p>
+          <details class="sol">
+            <summary>查看逐步验算</summary>
+            <div class="sol-body">
+              <p><strong>改进欧拉</strong>：$k_1=-2$；$y_p=1+0.1(-2)=0.8$；$k_2=0.1-2(0.8)=-1.5$；$y_1=1+0.05(-2-1.5)=\mathbf{0.825000}$。</p>
+              <p><strong>库塔三阶</strong>：$K_1=-2$；$K_2=f(0.05,\; 1+0.05(-2))=f(0.05,0.9)=-1.75$；$K_3=f(0.1,\; 1-0.1(-2)+0.2(-1.75))=f(0.1,0.85)=-1.6$；$y_1=1+\frac{0.1}{6}(-2+4(-1.75)+(-1.6))=1-\frac{1.06}{6}\approx \mathbf{0.823333}$。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="box box-amber">
+          <div class="box-head">📝 简答母题 5（图 3 原题）· 单步法局部截断误差与阶数定义</div>
+          <p><strong>满分答法</strong>：设精确解为 $y(x)$，从精确值 $y(x_n)$ 出发用单步法计算一步的误差
+          $$T_{n+1} = y(x_{n+1}) - y(x_n) - h\,\varphi(x_n, y(x_n), h)$$
+          称为该单步法的<mark class="hl">局部截断误差</mark>。若局部截断误差满足 $T_{n+1} = O(h^{p+1})$（且 $p$ 为最大正整数），则称该数值方法具有 <mark class="hl">$p$ 阶精度</mark>（方法为 <strong>$p$ 阶</strong>）。</p>
+        </div>
+
+        <div class="box box-amber">
+          <div class="box-head">📝 简答母题 6（图 3 原题）· 向前欧拉解 $y'=-100y$，步长 $h$ 为何不能任意选？</div>
+          <p><strong>满分答法</strong>：将向前欧拉公式 $y_{n+1} = y_n + h f(x_n, y_n)$ 代入 $y' = -100y$，得到递推式：
+          $$y_{n+1} = (1 - 100h)\,y_n = (1 - 100h)^{n+1} y_0$$
+          （此处 $\lambda = -100$）。为了保证数值计算<mark class="hl">绝对稳定</mark>（误差不随 $n$ 增长而指数放大），必须满足放大因子绝对值小于 1：
+          $$|1 - 100h| &lt; 1 \iff -1 &lt; 1 - 100h &lt; 1 \iff \mathbf{0 &lt; h &lt; 0.02}$$
+          若 $h \ge 0.02$，则 $|1-100h|\ge 1$，舍入误差会不断放大甚至发散振荡，因此步长 $h$ <strong>不能任意选取</strong>（这是刚性问题限制显式法步长的典型表现）。</p>
+        </div>
+
+        <div class="mod-nav">
+          <a href="#m4">← 上一模块：二分 · 牛顿 · 弦截</a>
+          <a href="#m6">下一模块：30 问填空 + A4 纸演练 →</a>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           MODULE 6 · 考前总攻：30 问高频填空库 + A4 纸 10 秒定位演练
+           ======================================================== -->
+      <section class="module" id="m6">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">
+              <span class="day-pill">Day 2 · 50 分钟</span>
+              <span class="score-pill">填空 20 分全覆盖 · 考前最后通关</span>
+            </div>
+            <h2 class="module-title">模块 6 · 30 问高频填空自测库 &amp; A4 纸 10 秒定位演练</h2>
+          </div>
+          <label class="done-toggle"><input type="checkbox" data-mod="m6" /> 标记已完成</label>
+        </div>
+
+        <p class="soft-text">点击任意卡片即可揭晓答案。<strong>再次提醒：以下全部知识点已 100% 收录到双面 A4 速查纸，不用死背，只需刷一遍知道“在纸上哪里查”！</strong></p>
+        <div style="margin-bottom:8px;">
+          <button id="revealBlanksBtn" class="tb-btn">👁 显示全部答案</button>
+        </div>
+
+        <div class="blank-list">
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">01</span>数学模型与实际问题抽象简化之间的误差称为______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>模型误差</strong>（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">02</span>用泰勒展开有限项近似函数产生的误差称为______（又称______）。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>截断误差</strong>（又称<strong>方法误差</strong>）（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">03</span>计算机字长有限对小数四舍五入产生的误差称为______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>舍入误差</strong>（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">04</span>向量范数必须满足的 3 条公理是：正定性、齐次性和______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>三角不等式</strong> $\|x+y\|\le\|x\|+\|y\|$（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">05</span>矩阵范数比向量范数多出的第 4 条公理是______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>相容性</strong> $\|AB\|\le\|A\|\|B\|$（或 $\|Ax\|\le\|A\|\|x\|$）（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">06</span>矩阵 1-范数（列范数）的计算规则是______；$\infty$-范数（行范数）是______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>最大列绝对值之和</strong>；<strong>最大行绝对值之和</strong>（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">07</span>矩阵 2-范数（谱范数）的定义是 $\|A\|_2 =$ ______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$\sqrt{\rho(A^T A)}$</strong>（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">08</span>矩阵条件数定义 $\operatorname{cond}(A) =$ ______，其值恒 ______ $1$。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$\|A^{-1}\|\cdot\|A\|$</strong>；恒 <strong>$\ge$</strong> $1$（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">09</span>条件数很大时，线性方程组 $Ax=b$ 称为______方程组。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>病态</strong>方程组（接近 1 为良态）（正面②）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">10</span>直接三角分解中，$L$ 为单位下三角阵、$U$ 为上三角阵的方法又称______分解。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>杜利特尔（Doolittle）</strong>分解（正面③）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">11</span>平方根法（Cholesky 分解 $A=LL^T$）适用于______矩阵。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>对称正定</strong>矩阵（正面③）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">12</span>列主元高斯消去法每一步选取______最大的元素作主元。<span class="blank-hint">点击看答案</span></div><div class="blank-a">当前列主对角及下方元素中<strong>绝对值</strong>最大（正面③）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">13</span>解三对角线性方程组最常用的高效直接法称为______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>追赶法</strong>（计算量 $O(n)$）（正面③）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">14</span>方阵 $A$ 的谱半径定义为 $\rho(A) =$ ______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$\max_i |\lambda_i|$</strong>（特征值模的最大值）（正面①）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">15</span>线性迭代法 $x^{(k+1)}=Bx^{(k)}+f$ 收敛的充要条件是______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$\rho(B) &lt; 1$</strong>（正面④）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">16</span>在分裂 $A=D-L-U$ 下，Jacobi 迭代矩阵 $J =$ ______，GS 迭代矩阵 $G =$ ______。<span class="blank-hint">点击看答案</span></div><div class="blank-a">$J = D^{-1}(L+U)$；$G = (D-L)^{-1}U$（正面④）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">17</span>当 $A$ 严格对角占优时，Jacobi 与 GS 迭代法______（收敛/发散）。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>都收敛</strong>（充分条件）（正面④）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">18</span>三对角矩阵的 GS 与 Jacobi 谱半径满足关系 $\rho(G) =$ ______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$[\rho(J)]^2$</strong>（正面④）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">19</span>迭代矩阵谱半径越______，迭代收敛越快。<span class="blank-hint">点击看答案</span></div><div class="blank-a">越<strong>小</strong>（正面④）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">20</span>二分法从 $[a,b]$ 出发，中点 $x_k$ 的误差界满足 $|x^*-x_k|\le$ ______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$\dfrac{b-a}{2^{k+1}}$</strong>（背面⑤）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">21</span>不动点迭代 $x_{k+1}=\phi(x_k)$ 在根 $x^*$ 附近局部收敛的充分条件是______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$|\phi'(x^*)| &lt; 1$</strong>（背面⑤）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">22</span>牛顿法又称为______法，单根处收敛阶为______，重根处退化为______收敛。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>切线</strong>法；<strong>2 阶（平方）</strong>；<strong>线性（1 阶）</strong>（背面⑤）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">23</span>双点弦截法的收敛阶为______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$\dfrac{1+\sqrt{5}}{2} \approx 1.618$</strong>（超线性）（背面⑤）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">24</span>向前欧拉法的局部截断误差为______，是______阶方法。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$O(h^2)$</strong>；<strong>1 阶</strong>（背面⑥）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">25</span>改进欧拉法（预测-校正）局部截断误差为______，是______阶方法。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$O(h^3)$</strong>；<strong>2 阶</strong>（背面⑥）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">26</span>经典三阶库塔法局部截断误差为______；四阶 R-K 法为______。<span class="blank-hint">点击看答案</span></div><div class="blank-a">三阶 <strong>$O(h^4)$</strong>；四阶 <strong>$O(h^5)$</strong>（背面⑥）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">27</span>若单步法局部截断误差为 $O(h^{p+1})$，则该方法是______阶方法。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$p$ 阶</strong>（背面⑥）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">28</span>经典四阶 R-K 法每推进 1 步需计算______次右端函数 $f(x,y)$。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>4 次</strong>（改进欧拉需 2 次）（背面⑥）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">29</span>向前欧拉法解 $y'=\lambda y\,(\lambda&lt;0)$ 的绝对稳定区间为______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>$-2 &lt; h\lambda &lt; 0$</strong>（即 $0 &lt; h &lt; 2/|\lambda|$）（背面⑥）</div></div>
+          <div class="blank-item"><div class="blank-q"><span class="blank-idx">30</span>向后欧拉法与梯形法对所有 $\operatorname{Re}(h\lambda)&lt;0$ 均稳定，称为______。<span class="blank-hint">点击看答案</span></div><div class="blank-a"><strong>A-稳定</strong>（所有显式法都不是 A-稳定的）（背面⑥）</div></div>
+        </div>
+
+        <h3 class="sub">6.2 A4 纸 10 秒定位演练（进考场前最后一练！）</h3>
+        <div class="box box-green">
+          <div class="box-head">试着只看你打印好的双面 A4 纸，10 秒内报出位置</div>
+          <ol>
+            <li>题目要求“求 3 阶矩阵 $A$ 的 $\operatorname{cond}_\infty$” $\to$ <strong>正面②</strong>（最大行和）+ <strong>正面①</strong>（求逆）；</li>
+            <li>题目要求“$L$ 为单位下二对角矩阵的追赶法” $\to$ <strong>正面③ · 约定 B</strong>；</li>
+            <li>题目要求“写 GS 迭代矩阵的谱半径” $\to$ <strong>正面④</strong>（$A=D-L-U$ 相反数 + 免求逆 $\det(\lambda(D-L)-U)=0$ + $\rho(J)^2$ 验算）；</li>
+            <li>题目要求“说明牛顿法与弦截法区别” $\to$ <strong>背面⑤ + 背面⑦</strong>（简答 3/4）；</li>
+            <li>题目要求“$y'=-100y$ 为何步长不能任意选” $\to$ <strong>背面⑥ + 背面⑦</strong>（简答 6，直接套 $|1+h\lambda|&lt;1 \Rightarrow 0&lt;h&lt;0.02$）。</li>
+          </ol>
+        </div>
+
+        <div class="mod-nav">
+          <a href="#m5">← 上一模块：改进欧拉与 R-K 法</a>
+          <a href="a4-cheatsheet.html" style="background:linear-gradient(135deg,#059669,#0d9488);color:#fff;border-color:transparent;">🖨️ 前往双面 A4 速查纸打印 →</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>数值分析 · 2 天半开卷极限冲刺讲义｜全部数值计算均经 Python 精确分数/浮点复核｜祝你稳稳 75+ 高分通过！</p>
+      </footer>
+    </div>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
