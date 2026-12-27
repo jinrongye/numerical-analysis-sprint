@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>考场双面 A4 速查纸 · 数值分析（严格 2 页）</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
   <style>
     :root {
       --ink: #111827;
@@ -654,8 +654,8 @@
     </section>
   </div>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
   <script>
     function runKaTeX() {
       if (typeof renderMathInElement === 'function') {
@@ -669,6 +669,7 @@
         });
       }
     }
+    runKaTeX();
     window.addEventListener('load', runKaTeX);
   </script>
 </body>

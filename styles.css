@@ -797,6 +797,11 @@ tr:last-child td {
   max-width: 100%;
 }
 
+.katex {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
